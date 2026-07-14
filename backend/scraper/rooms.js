@@ -12,6 +12,18 @@ async function discoverRoomUrls(origin) {
       if (urls.length) return [...new Set(urls)].map((url) => ({ url, slug: new URL(url).pathname.split('/').filter(Boolean).pop(), id: null, name: null }));
     } catch { /* try next discovery source */ }
   }
+  try {
+    const response = await fetch(`${origin}/rooms-and-suites/`);
+    if (response.ok) {
+      const html = await response.text();
+      const escapedOrigin = origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const pattern = new RegExp(`(?:https?:)?//[^"'<>\\s]+/rooms-and-suites/[^"'<>#?\\s]+|/rooms-and-suites/[^"'<>#?\\s]+`, 'gi');
+      const urls = [...html.matchAll(pattern)].map((match) => {
+        try { return new URL(match[0].replaceAll('&amp;', '&'), origin).href; } catch { return null; }
+      }).filter((url) => url && new RegExp(`^${escapedOrigin}/rooms-and-suites/[^/]+/?$`, 'i').test(url));
+      if (urls.length) return [...new Set(urls)].map((url) => ({ url, slug: new URL(url).pathname.split('/').filter(Boolean).pop(), id: null, name: null }));
+    }
+  } catch { /* no landing-page discovery available */ }
   return [];
 }
 

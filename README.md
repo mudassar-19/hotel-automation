@@ -41,6 +41,8 @@ npm run scrape:hotel -- https://secretsakumalresort.com
 
 The command writes `output/hotel.json`. See `docs/week-2-extraction-review.md` for the verified inventory and known source-data gaps.
 
+The CLI also writes the standalone Day 1 deliverable to `output/hotel-context.json`. Use `--output` and `--context-output` to retain named records from multi-hotel test runs.
+
 ## Project layout
 
 - `backend/scraper/` - source-data extraction modules

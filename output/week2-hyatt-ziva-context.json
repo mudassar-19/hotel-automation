@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-07-14T12:55:14.790Z",
+  "sourceUrl": "https://www.resortsbyhyatt.com/ziva/ziva-cancun",
+  "hotel": {
+    "name": "Hyatt Ziva Cancun",
+    "brand": "Hyatt Ziva",
+    "destination": "Cancun",
+    "city": "Cancun",
+    "country": "Mexico",
+    "address": "Blvd. Kukulcan Mz 51 Lt 7, Punta Cancun, Zona Hotelera, Cancun, 77500, Mexico",
+    "phone": "+52 998 848 7000",
+    "email": null,
+    "checkIn": null,
+    "checkOut": null,
+    "coordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "description": "Hyatt Ziva Cancun welcomes guests of all ages to all-inclusive luxury inspired by the beauty of Cancun.",
+    "amenities": [],
+    "heroImages": [
+      "https://www.resortsbyhyatt.com/styled/preview//storage/media/Hyatt_Ziva_Cancun_Turquoize/Hyatt_Ziva_Cancun_General_Resort/Hyatt-Ziva-Cancun-Main-Pool-Family-10.Jpg"
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "warnings": [
+      "Hotel field email was not found.",
+      "Hotel field checkIn was not found.",
+      "Hotel field checkOut was not found.",
+      "Hotel coordinates were not found."
+    ]
+  }
+}

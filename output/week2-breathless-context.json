@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-07-14T12:54:50.907Z",
+  "sourceUrl": "https://breathlesscancunsoulhotel.com/",
+  "hotel": {
+    "name": "Breathless Cancun Soul Resort & Spa",
+    "brand": "Breathless",
+    "destination": "Cancun",
+    "city": "Cancun",
+    "country": "MX",
+    "address": "Boulevard Kukulcan Km 14.5, Hotel Zone, Cancun, Quintana Roo, 77500, MX",
+    "phone": "+1-888-605-1350",
+    "email": "reservations@bookresorts.com",
+    "checkIn": null,
+    "checkOut": null,
+    "coordinates": {
+      "latitude": 21.1211,
+      "longitude": -86.7523
+    },
+    "description": "Breathless Cancun Soul Resort & Spa is an adults-only, all-inclusive luxury resort located in Cancun’s Hotel Zone, Mexico. The resort offers modern suites, rooftop and beachfront pools, gourmet dining, nightlife, a full-service spa, and a vibrant social atmosphere overlooking the Caribbean Sea.",
+    "amenities": [
+      "Unlimited Dining & Premium Drinks",
+      "24-Hour Room Service & Daily Mini-Bar",
+      "Pools & Beach Service",
+      "Day & Night Entertainment",
+      "Water Sports & Fitness",
+      "High Speed Wi-Fi"
+    ],
+    "heroImages": [
+      "https://breathlesscancunsoulhotel.com/wp-content/uploads/2025/12/breathless-cancun-soul-resort-aerial-beach-day-1024x665.webp"
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "warnings": [
+      "Hotel field checkIn was not found.",
+      "Hotel field checkOut was not found."
+    ]
+  }
+}

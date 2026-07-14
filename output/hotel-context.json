@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-07-14T12:31:38.410Z",
+  "sourceUrl": "https://secretsakumalresort.com/",
+  "hotel": {
+    "name": "Secrets Akumal Riviera Maya",
+    "brand": "Secrets",
+    "destination": "Akumal",
+    "city": "Akumal",
+    "country": "MX",
+    "address": "Carretera Federal 307, km 254 + 600, Pueblo de Akumal, Akumal, Quintana Roo, 77776, MX",
+    "phone": "+1-888-605-1350",
+    "email": "reservations@bookresorts.com",
+    "checkIn": null,
+    "checkOut": null,
+    "coordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "description": "Secrets Akumal Riviera Maya is an adults-only, all-inclusive luxury resort located along the white-sand shores of Akumal, Mexico. The resort features elegant suites, gourmet dining, a world-class spa, multiple pools, and direct access to one of the Riviera Maya’s best snorkeling reefs overlooking the Caribbean Sea.",
+    "amenities": [
+      "Unlimited Dining & Premium Drinks",
+      "24-Hour Room Service & Daily Mini-Bar",
+      "Pools & Beach Service",
+      "Day & Night Entertainment",
+      "Water Sports & Fitness",
+      "High Speed Wi-Fi"
+    ],
+    "heroImages": [
+      "https://secretsakumalresort.com/wp-content/uploads/2026/01/secrets-akumal-riviera-maya-aerial-beachfront-view-1-1024x682.webp"
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "warnings": [
+      "Hotel field checkIn was not found.",
+      "Hotel field checkOut was not found.",
+      "Hotel coordinates were not found."
+    ]
+  }
+}

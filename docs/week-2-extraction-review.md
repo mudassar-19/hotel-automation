@@ -34,6 +34,18 @@ The source pages did not expose reliable check-in time, check-out time, or geogr
 
 The current entity discovery is strongest for WordPress sites with REST and sitemap discovery. Sites protected by stricter anti-bot systems may require a successful ScrapingBee rendered request or a new site-specific discovery adapter.
 
+## Three-hotel test matrix
+
+| Hotel | Context | Rooms | Dining | Wedding | Meeting | Result |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Secrets Akumal | Extracted | 13 | 16 | 12 | 12 | Complete mapped inventory |
+| Breathless Cancun Soul | Extracted | 9 | 20 | 9 | 9 | Extracted and schema-valid |
+| Hyatt Ziva Cancun | Extracted through ScrapingBee | 0 | 0 | 0 | 0 | Incomplete; entity sections blocked/unsupported |
+
+The Hyatt run is intentionally retained as a schema-valid diagnostic record with explicit empty-section warnings. It is not represented as a complete scrape. The official Hyatt URL returned an anti-bot response and the ScrapingBee request returned HTTP 429; the alternate Hyatt property page yielded context but not entity collections. A Hyatt-specific adapter or a ScrapingBee plan/request that can fetch the detail pages is still required for complete Hyatt inventory.
+
+The URL `https://www.secretsakumal.com/` did not resolve during verification. The working source supplied by the project is `https://secretsakumalresort.com/`.
+
 ## Scope boundary
 
 This milestone contains no AI-generated content, WordPress publishing, or n8n workflow. Those remain later phases.

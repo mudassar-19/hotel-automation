@@ -54,14 +54,38 @@ async function writeHotel(record, outputFile = path.resolve('output/hotel.json')
   return target;
 }
 
+async function writeHotelContext(record, outputFile = path.resolve('output/hotel-context.json')) {
+  const outputRoot = path.resolve('output');
+  const target = path.resolve(outputFile);
+  if (!target.startsWith(`${outputRoot}${path.sep}`)) throw new Error('Context output file must stay inside output/.');
+  const contextRecord = {
+    generatedAt: record.generatedAt,
+    sourceUrl: record.sourceUrl,
+    hotel: record.hotel,
+    validation: {
+      valid: record.validation.valid,
+      warnings: record.validation.warnings.filter((warning) => warning.startsWith('Hotel field') || warning.startsWith('Hotel coordinates')),
+    },
+  };
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  await fs.writeFile(target, `${JSON.stringify(contextRecord, null, 2)}\n`, 'utf8');
+  return target;
+}
+
+function argumentValue(flag) {
+  const index = process.argv.indexOf(flag);
+  return index >= 0 ? process.argv[index + 1] : null;
+}
+
 async function main() {
   const sourceUrl = process.argv[2];
-  if (!sourceUrl) throw new Error('Usage: node backend/pipeline/scrape-hotel.js <hotel-url> [--skip-images]');
+  if (!sourceUrl) throw new Error('Usage: node backend/pipeline/scrape-hotel.js <hotel-url> [--skip-images] [--output output/file.json] [--context-output output/context.json]');
   const record = await scrapeHotel(sourceUrl, { downloadImages: !process.argv.includes('--skip-images') });
-  const target = await writeHotel(record);
-  logger.info('Hotel extraction completed', { target, rooms: record.rooms.length, restaurants: record.restaurants.length, weddingVenues: record.weddingVenues.length, meetingVenues: record.meetingVenues.length, images: record.imageAssets.length });
+  const target = await writeHotel(record, argumentValue('--output') || undefined);
+  const contextTarget = await writeHotelContext(record, argumentValue('--context-output') || undefined);
+  logger.info('Hotel extraction completed', { target, contextTarget, rooms: record.rooms.length, restaurants: record.restaurants.length, weddingVenues: record.weddingVenues.length, meetingVenues: record.meetingVenues.length, images: record.imageAssets.length });
 }
 
 if (require.main === module) main().catch((error) => { logger.error('Hotel extraction failed', { error: error.message, code: error.code }); process.exitCode = 1; });
 
-module.exports = { scrapeHotel, writeHotel };
+module.exports = { scrapeHotel, writeHotel, writeHotelContext };

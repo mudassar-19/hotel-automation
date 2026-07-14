@@ -14,7 +14,10 @@ function hasHotelType(value) {
 }
 
 function clean(value) {
-  return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() || null : null;
+  return typeof value === 'string' ? value
+    .replace(/&amp;/gi, '&').replace(/&#0*38;/gi, '&').replace(/&#x0*26;/gi, '&')
+    .replace(/&quot;/gi, '"').replace(/&#0*39;|&apos;/gi, "'")
+    .replace(/\s+/g, ' ').trim() || null : null;
 }
 
 function normalizeAddress(address) {
@@ -122,7 +125,9 @@ async function buildHotelContext(url, options = {}) {
     });
     const entity = chooseHotelEntity(nodes);
     const address = typeof entity.address === 'object' ? entity.address : {};
-    const geo = entity.geo || {};
+    const linkedPlaceId = typeof entity.location === 'object' ? entity.location['@id'] : null;
+    const linkedPlace = nodes.find((node) => linkedPlaceId && node['@id'] === linkedPlaceId) || nodes.find((node) => node.geo);
+    const geo = entity.geo || linkedPlace?.geo || {};
     const finalUrl = options.html ? requested.href : page.url();
     const heroImages = [raw.image, ...(Array.isArray(entity.image) ? entity.image : [entity.image])]
       .map((image) => absoluteUrl(image, finalUrl)).filter(Boolean);

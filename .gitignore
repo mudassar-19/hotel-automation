@@ -19,6 +19,8 @@ output/*
 !output/example-hotel.json
 !output/secrets-akumal.json
 !output/hotel.json
+!output/hotel-context.json
+!output/week2-*.json
 playwright-report/
 test-results/
 *.log
