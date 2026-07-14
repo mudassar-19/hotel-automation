@@ -12,8 +12,14 @@ const CATEGORY = {
 async function protectedHtml(url) {
   const config = readConfig(); let lastError;
   for (const mode of ['premium', 'stealth']) {
-    try { return (await fetchRenderedHtml(url, { apiKey: config.scraper.apiKey, premiumProxy: mode === 'premium', stealthProxy: mode === 'stealth', countryCode: config.scraper.countryCode, waitMs: config.scraper.waitMs, timeout: 140000 })).html; }
-    catch (error) { lastError = error; if (!([403, 429].includes(error.httpStatus) || error.httpStatus >= 500) || mode === 'stealth') throw error; }
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      try { return (await fetchRenderedHtml(url, { apiKey: config.scraper.apiKey, premiumProxy: mode === 'premium', stealthProxy: mode === 'stealth', countryCode: config.scraper.countryCode, waitMs: config.scraper.waitMs, timeout: 140000 })).html; }
+      catch (error) {
+        lastError = error;
+        if (error.httpStatus >= 500 && attempt < 2) { await new Promise((resolve) => setTimeout(resolve, 1500)); continue; }
+        if (!([403, 429].includes(error.httpStatus) || error.httpStatus >= 500) || mode === 'stealth') throw error;
+      }
+    }
   }
   throw lastError;
 }
@@ -33,23 +39,40 @@ async function extractCards(page, html, url, category) {
       const name = heading.textContent.replace(/\s+/g, ' ').trim(); if (name.length < 3 || name.length > 100) return [];
       let root = heading.closest('article,li,[class*="card"],[class*="item"],section') || heading.parentElement;
       const text = (root?.innerText || '').replace(/\s+/g, ' ').trim();
-      const images = [...(root?.querySelectorAll('img') || [])].map((img) => img.currentSrc || img.src || img.getAttribute('data-src')).filter(Boolean);
+      const images = [...(root?.querySelectorAll('img,source,[data-bg],[data-background-image]') || [])].flatMap((node) => {
+        const srcset = node.getAttribute('srcset') || node.getAttribute('data-srcset') || '';
+        const styleUrl = (node.getAttribute('style') || '').match(/url\(["']?([^"')]+)/i)?.[1];
+        return [node.currentSrc, node.src, node.getAttribute('data-src'), node.getAttribute('data-lazy-src'), node.getAttribute('data-bg'), node.getAttribute('data-background-image'), styleUrl, ...srcset.split(',').map((part) => part.trim().split(/\s+/)[0])];
+      }).filter((value) => /^https?:|^\//.test(value));
       if (!categoryPatterns[categoryName].test(`${name} ${text}`) || (!images.length && text.length < 60)) return [];
       return [{ name, description: text && text !== name ? text.slice(0, 1200) : null, images }];
     });
   }, { categoryName: category });
-  return cards.map((card) => ({ ...card, slug: slugify(card.name), sourceUrl: url }));
+  return cards.map((card) => ({ ...card, images: [...new Set(card.images.map((image) => { try { return new URL(image, url).href; } catch { return null; } }).filter(Boolean))], slug: slugify(card.name), sourceUrl: url }));
 }
 function normalize(category, card) {
-  if (category === 'rooms') return { ...card, guests: null, beds: [], sizeSqFt: null, view: null, amenities: [] };
-  if (category === 'restaurants') return { ...card, cuisine: null, dressCode: null, reservationRequired: null, hours: null, serves: null };
-  if (category === 'meetingVenues') return { ...card, capacity: null, setting: null, layout: null };
-  return { ...card, capacity: null, setting: null };
+  const text = `${card.name} ${card.description || ''}`;
+  const capacity = Number(text.match(/(?:capacity|up to|accommodates?)\s*:?[\s]*(\d[\d,]*)/i)?.[1]?.replaceAll(',', '')) || null;
+  if (category === 'rooms') {
+    const guests = Number(text.match(/(?:up to|sleeps?|maximum|max\.?)\s*:?[\s]*(\d+)\s*(?:guests?|adults?|people)?/i)?.[1]) || null;
+    const feet = Number(text.match(/([\d,]+)\s*(?:sq\.?\s*ft|square feet)/i)?.[1]?.replaceAll(',', '')) || null;
+    const metres = Number(text.match(/([\d,.]+)\s*(?:m²|sq\.?\s*m|square meters?)/i)?.[1]?.replaceAll(',', '')) || null;
+    const beds = [...new Set([...text.matchAll(/(?:one|two|three|1|2|3)\s+(?:king|queen|double|twin)(?:-size)?\s+beds?/gi)].map((match) => match[0]))];
+    const view = card.name.match(/(?:oceanfront|ocean view|garden view|lagoon view|golf course view|pool view)/i)?.[0] || null;
+    return { ...card, guests, beds, sizeSqFt: feet || (metres ? Math.round(metres * 10.7639) : null), view, amenities: [] };
+  }
+  if (category === 'restaurants') {
+    const hours = text.match(/(?:hours?|open)\s*:?[\s]*((?:\d{1,2}(?::\d{2})?\s*(?:am|pm)\s*(?:-|–|to)\s*)?\d{1,2}(?::\d{2})?\s*(?:am|pm))/i)?.[1] || null;
+    const dressCode = text.match(/dress\s*code\s*:?[\s]*([^.;|]{3,60})/i)?.[1] || null;
+    return { ...card, cuisine: null, dressCode, reservationRequired: /reservation(?:s)? required/i.test(text) ? true : null, hours, serves: null };
+  }
+  if (category === 'meetingVenues') return { ...card, capacity, setting: /outdoor|beach|garden|terrace/i.test(text) ? 'Outdoor' : /indoor|ballroom|conference/i.test(text) ? 'Indoor' : null, layout: text.match(/(?:theater|classroom|banquet|boardroom|reception)/i)?.[0] || null };
+  return { ...card, capacity, setting: /outdoor|beach|garden|terrace/i.test(text) ? 'Outdoor' : /indoor|ballroom/i.test(text) ? 'Indoor' : null };
 }
 function isEntityName(category, name) {
   if (category === 'rooms') return !/browse|other accommodations|perfect getaway|luxury all inclusive/i.test(name);
   if (category === 'restaurants') return !/day and nightlife|discover|dining experience|remember/i.test(name);
-  if (category === 'weddingVenues') return /terrace|garden|ballroom|beach|gazebo|chapel|deck|venue|sky|rooftop|lawn/i.test(name);
+  if (category === 'weddingVenues') return !/^wedding venues?$/i.test(name) && /terrace|garden|ballroom|beach|gazebo|chapel|deck|venue|sky|rooftop|lawn/i.test(name);
   if (category === 'meetingVenues') return !/offer|earn nights|experience|experts?/i.test(name) && /meeting|conference|convention|ballroom|theater|banquet|boardroom|salon|terrace/i.test(name);
   return true;
 }
@@ -74,4 +97,4 @@ async function scrapeGenericOfficial(url) {
   output.events = uniqueBy(output.events, (item) => item.slug);
   return { ...output, title, categoryUrls };
 }
-module.exports = { scrapeGenericOfficial, discoverCategoryUrls, isEntityName };
+module.exports = { scrapeGenericOfficial, discoverCategoryUrls, isEntityName, extractCards, normalize };

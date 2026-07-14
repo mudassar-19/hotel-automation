@@ -5,13 +5,18 @@ const { mergeSources } = require('./merge-sources');
 const { validateHotel } = require('../validator/hotel-validator');
 const { writeHotel } = require('./scrape-hotel');
 const { logger } = require('../utils/logger');
+const { nameScore } = require('../scraper/source-discovery');
 
 async function scrapeAutoSource(inputUrl, options = {}) {
   const first = await scrapeSource(inputUrl, options);
   const discovered = await discoverSources(inputUrl, first.hotel.name, options.discovery);
   const records = [first]; const warnings = [];
   for (const url of Object.values(discovered).filter((url) => url !== inputUrl)) {
-    try { records.push(await scrapeSource(url, options)); } catch (error) { warnings.push(`Discovered source failed: ${new URL(url).hostname} (${error.message})`); }
+    try {
+      const candidate = await scrapeSource(url, options);
+      if (nameScore(first.hotel.name, `${candidate.hotel.name} ${url}`) < 0.45) warnings.push(`Discovered source rejected as a hotel-name mismatch: ${new URL(url).hostname}`);
+      else records.push(candidate);
+    } catch (error) { warnings.push(`Discovered source failed: ${new URL(url).hostname} (${error.message})`); }
   }
   const merged = mergeSources(records); merged.validation.warnings.push(...warnings);
   validateHotel(merged); return { record: merged, discovered };

@@ -20,6 +20,7 @@ output/*
 !output/secrets-akumal.json
 !output/hotel.json
 !output/moon-palace-cancun.json
+!output/destify-secrets-akumal.json
 !output/hotel-context.json
 !output/week2-*.json
 playwright-report/

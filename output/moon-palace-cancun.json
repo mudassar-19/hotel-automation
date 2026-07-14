@@ -293,379 +293,1319 @@
   "imageAssets": [
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/ca389db4.jpg?impolicy=resizecrop&rw=1200&ra=fit",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 239454,
+      "filename": "246b85e4bdac.jpg",
+      "localPath": "assets/originals/246b85e4bdac.jpg",
+      "optimizedPath": "assets/webp/246b85e4bdac.webp",
+      "optimizedFilename": "246b85e4bdac.webp",
+      "optimizedBytes": 161000,
+      "width": 1200,
+      "height": 685,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/ca389db4.jpg?impolicy=resizecrop&rw=598&ra=fit",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 71862,
+      "filename": "4e67f5b301d9.jpg",
+      "localPath": "assets/originals/4e67f5b301d9.jpg",
+      "optimizedPath": "assets/webp/4e67f5b301d9.webp",
+      "optimizedFilename": "4e67f5b301d9.webp",
+      "optimizedBytes": 45914,
+      "width": 598,
+      "height": 341,
+      "format": "webp"
     },
     {
       "url": "https://mediaim.expedia.com/video/5CE9271FE4B2397E89B94FCEB9271216/67eb86ac-a68b-4558-b434-5712bf23b552-thumbnail.jpg?impolicy=resizecrop&rw=1280",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 192324,
+      "filename": "648b9379ea52.jpg",
+      "localPath": "assets/originals/648b9379ea52.jpg",
+      "optimizedPath": "assets/webp/648b9379ea52.webp",
+      "optimizedFilename": "648b9379ea52.webp",
+      "optimizedBytes": 138898,
+      "width": 1280,
+      "height": 720,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/a2f72120.jpg?impolicy=resizecrop&rw=297&ra=fit",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 22717,
+      "filename": "68c2d16dc016.jpg",
+      "localPath": "assets/originals/68c2d16dc016.jpg",
+      "optimizedPath": "assets/webp/68c2d16dc016.webp",
+      "optimizedFilename": "68c2d16dc016.webp",
+      "optimizedBytes": 11340,
+      "width": 297,
+      "height": 198,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/d39e3e0f.jpg?impolicy=resizecrop&rw=297&ra=fit",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 27406,
+      "filename": "814aba57a6e6.jpg",
+      "localPath": "assets/originals/814aba57a6e6.jpg",
+      "optimizedPath": "assets/webp/814aba57a6e6.webp",
+      "optimizedFilename": "814aba57a6e6.webp",
+      "optimizedBytes": 18226,
+      "width": 297,
+      "height": 198,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/d8922750.jpg?impolicy=resizecrop&rw=297&ra=fit",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 21001,
+      "filename": "23fcd7425c0a.jpg",
+      "localPath": "assets/originals/23fcd7425c0a.jpg",
+      "optimizedPath": "assets/webp/23fcd7425c0a.webp",
+      "optimizedFilename": "23fcd7425c0a.webp",
+      "optimizedBytes": 14976,
+      "width": 297,
+      "height": 198,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/75d6cbe8.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 67287,
+      "filename": "d568ca285cd1.jpg",
+      "localPath": "assets/originals/d568ca285cd1.jpg",
+      "optimizedPath": "assets/webp/d568ca285cd1.webp",
+      "optimizedFilename": "d568ca285cd1.webp",
+      "optimizedBytes": 57746,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/778ee579.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 80399,
+      "filename": "b3fcc21b83ce.jpg",
+      "localPath": "assets/originals/b3fcc21b83ce.jpg",
+      "optimizedPath": "assets/webp/b3fcc21b83ce.webp",
+      "optimizedFilename": "b3fcc21b83ce.webp",
+      "optimizedBytes": 68716,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/3d81693a.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 54326,
+      "filename": "a6e7dd10cdb9.jpg",
+      "localPath": "assets/originals/a6e7dd10cdb9.jpg",
+      "optimizedPath": "assets/webp/a6e7dd10cdb9.webp",
+      "optimizedFilename": "a6e7dd10cdb9.webp",
+      "optimizedBytes": 47860,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/cc6f82ce.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 67839,
+      "filename": "2d634b90a870.jpg",
+      "localPath": "assets/originals/2d634b90a870.jpg",
+      "optimizedPath": "assets/webp/2d634b90a870.webp",
+      "optimizedFilename": "2d634b90a870.webp",
+      "optimizedBytes": 58278,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/7cce698a.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 43749,
+      "filename": "77d114d7b951.jpg",
+      "localPath": "assets/originals/77d114d7b951.jpg",
+      "optimizedPath": "assets/webp/77d114d7b951.webp",
+      "optimizedFilename": "77d114d7b951.webp",
+      "optimizedBytes": 37060,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/dfa14d24.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 95328,
+      "filename": "81be7428788b.jpg",
+      "localPath": "assets/originals/81be7428788b.jpg",
+      "optimizedPath": "assets/webp/81be7428788b.webp",
+      "optimizedFilename": "81be7428788b.webp",
+      "optimizedBytes": 73088,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/00dc2325.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 134031,
+      "filename": "a9ff9b8c098b.jpg",
+      "localPath": "assets/originals/a9ff9b8c098b.jpg",
+      "optimizedPath": "assets/webp/a9ff9b8c098b.webp",
+      "optimizedFilename": "a9ff9b8c098b.webp",
+      "optimizedBytes": 116836,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/w3753h1880x16y480-b871022d.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 91059,
+      "filename": "4a5300601669.jpg",
+      "localPath": "assets/originals/4a5300601669.jpg",
+      "optimizedPath": "assets/webp/4a5300601669.webp",
+      "optimizedFilename": "4a5300601669.webp",
+      "optimizedBytes": 63498,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/dc1e6567.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 61192,
+      "filename": "29ce5899d6f1.jpg",
+      "localPath": "assets/originals/29ce5899d6f1.jpg",
+      "optimizedPath": "assets/webp/29ce5899d6f1.webp",
+      "optimizedFilename": "29ce5899d6f1.webp",
+      "optimizedBytes": 49236,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/a2f72120.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 109523,
+      "filename": "2b83acfeb9a6.jpg",
+      "localPath": "assets/originals/2b83acfeb9a6.jpg",
+      "optimizedPath": "assets/webp/2b83acfeb9a6.webp",
+      "optimizedFilename": "2b83acfeb9a6.webp",
+      "optimizedBytes": 99732,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/ef91a100.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 77663,
+      "filename": "ef92fa01b278.jpg",
+      "localPath": "assets/originals/ef92fa01b278.jpg",
+      "optimizedPath": "assets/webp/ef92fa01b278.webp",
+      "optimizedFilename": "ef92fa01b278.webp",
+      "optimizedBytes": 62530,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/9d99b975.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 91620,
+      "filename": "6c349e59ab4e.jpg",
+      "localPath": "assets/originals/6c349e59ab4e.jpg",
+      "optimizedPath": "assets/webp/6c349e59ab4e.webp",
+      "optimizedFilename": "6c349e59ab4e.webp",
+      "optimizedBytes": 91146,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/8fb87be2.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 84399,
+      "filename": "c5b75733eebe.jpg",
+      "localPath": "assets/originals/c5b75733eebe.jpg",
+      "optimizedPath": "assets/webp/c5b75733eebe.webp",
+      "optimizedFilename": "c5b75733eebe.webp",
+      "optimizedBytes": 70328,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/w3640h2800x72y40-2f6c1ae6.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 99594,
+      "filename": "a0e1c33a0b9f.jpg",
+      "localPath": "assets/originals/a0e1c33a0b9f.jpg",
+      "optimizedPath": "assets/webp/a0e1c33a0b9f.webp",
+      "optimizedFilename": "a0e1c33a0b9f.webp",
+      "optimizedBytes": 77586,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/dc5e6a16.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 57387,
+      "filename": "6bb3e1d2c318.jpg",
+      "localPath": "assets/originals/6bb3e1d2c318.jpg",
+      "optimizedPath": "assets/webp/6bb3e1d2c318.webp",
+      "optimizedFilename": "6bb3e1d2c318.webp",
+      "optimizedBytes": 59466,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/48ff4438.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 111148,
+      "filename": "017f45f9b749.jpg",
+      "localPath": "assets/originals/017f45f9b749.jpg",
+      "optimizedPath": "assets/webp/017f45f9b749.webp",
+      "optimizedFilename": "017f45f9b749.webp",
+      "optimizedBytes": 70996,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/910c9b3f.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 73454,
+      "filename": "29e87c7c6d79.jpg",
+      "localPath": "assets/originals/29e87c7c6d79.jpg",
+      "optimizedPath": "assets/webp/29e87c7c6d79.webp",
+      "optimizedFilename": "29e87c7c6d79.webp",
+      "optimizedBytes": 61956,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/5ce3d426.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 94684,
+      "filename": "323bd0e29836.jpg",
+      "localPath": "assets/originals/323bd0e29836.jpg",
+      "optimizedPath": "assets/webp/323bd0e29836.webp",
+      "optimizedFilename": "323bd0e29836.webp",
+      "optimizedBytes": 82920,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/e0a361aa.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 225864,
+      "filename": "d4fd397fd745.jpg",
+      "localPath": "assets/originals/d4fd397fd745.jpg",
+      "optimizedPath": "assets/webp/d4fd397fd745.webp",
+      "optimizedFilename": "d4fd397fd745.webp",
+      "optimizedBytes": 186654,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/85c57a25.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 81056,
+      "filename": "2acc3414b339.jpg",
+      "localPath": "assets/originals/2acc3414b339.jpg",
+      "optimizedPath": "assets/webp/2acc3414b339.webp",
+      "optimizedFilename": "2acc3414b339.webp",
+      "optimizedBytes": 58390,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/9b4a7631.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 81674,
+      "filename": "8737668ca35e.jpg",
+      "localPath": "assets/originals/8737668ca35e.jpg",
+      "optimizedPath": "assets/webp/8737668ca35e.webp",
+      "optimizedFilename": "8737668ca35e.webp",
+      "optimizedBytes": 61614,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/a5dfabdf.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 47678,
+      "filename": "b8a171512964.jpg",
+      "localPath": "assets/originals/b8a171512964.jpg",
+      "optimizedPath": "assets/webp/b8a171512964.webp",
+      "optimizedFilename": "b8a171512964.webp",
+      "optimizedBytes": 44228,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/15c5ec80.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 58865,
+      "filename": "78452d3baea3.jpg",
+      "localPath": "assets/originals/78452d3baea3.jpg",
+      "optimizedPath": "assets/webp/78452d3baea3.webp",
+      "optimizedFilename": "78452d3baea3.webp",
+      "optimizedBytes": 51208,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/27b70a9a.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 70657,
+      "filename": "d9fc3b7ccb5b.jpg",
+      "localPath": "assets/originals/d9fc3b7ccb5b.jpg",
+      "optimizedPath": "assets/webp/d9fc3b7ccb5b.webp",
+      "optimizedFilename": "d9fc3b7ccb5b.webp",
+      "optimizedBytes": 58976,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/4c5b2c4c.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 71714,
+      "filename": "c5ac63f31790.jpg",
+      "localPath": "assets/originals/c5ac63f31790.jpg",
+      "optimizedPath": "assets/webp/c5ac63f31790.webp",
+      "optimizedFilename": "c5ac63f31790.webp",
+      "optimizedBytes": 62612,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/b879be99.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 85477,
+      "filename": "c77a02b4f527.jpg",
+      "localPath": "assets/originals/c77a02b4f527.jpg",
+      "optimizedPath": "assets/webp/c77a02b4f527.webp",
+      "optimizedFilename": "c77a02b4f527.webp",
+      "optimizedBytes": 59762,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/7b7d2b60.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 66850,
+      "filename": "485b6fe6de8a.jpg",
+      "localPath": "assets/originals/485b6fe6de8a.jpg",
+      "optimizedPath": "assets/webp/485b6fe6de8a.webp",
+      "optimizedFilename": "485b6fe6de8a.webp",
+      "optimizedBytes": 53526,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/w8176h5464x9y0-2c2f6238.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 82746,
+      "filename": "34c9deebd6bd.jpg",
+      "localPath": "assets/originals/34c9deebd6bd.jpg",
+      "optimizedPath": "assets/webp/34c9deebd6bd.webp",
+      "optimizedFilename": "34c9deebd6bd.webp",
+      "optimizedBytes": 53676,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/5452ac54.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 100988,
+      "filename": "07eace64a9f3.jpg",
+      "localPath": "assets/originals/07eace64a9f3.jpg",
+      "optimizedPath": "assets/webp/07eace64a9f3.webp",
+      "optimizedFilename": "07eace64a9f3.webp",
+      "optimizedBytes": 73186,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/640423fe.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 78432,
+      "filename": "b72040391833.jpg",
+      "localPath": "assets/originals/b72040391833.jpg",
+      "optimizedPath": "assets/webp/b72040391833.webp",
+      "optimizedFilename": "b72040391833.webp",
+      "optimizedBytes": 62190,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/9d81315b.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 77275,
+      "filename": "4d40bd31cd64.jpg",
+      "localPath": "assets/originals/4d40bd31cd64.jpg",
+      "optimizedPath": "assets/webp/4d40bd31cd64.webp",
+      "optimizedFilename": "4d40bd31cd64.webp",
+      "optimizedBytes": 61666,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/c6bfcce2.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 112651,
+      "filename": "05377a30995b.jpg",
+      "localPath": "assets/originals/05377a30995b.jpg",
+      "optimizedPath": "assets/webp/05377a30995b.webp",
+      "optimizedFilename": "05377a30995b.webp",
+      "optimizedBytes": 121610,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/80f6ed33.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 86962,
+      "filename": "77790d0764c2.jpg",
+      "localPath": "assets/originals/77790d0764c2.jpg",
+      "optimizedPath": "assets/webp/77790d0764c2.webp",
+      "optimizedFilename": "77790d0764c2.webp",
+      "optimizedBytes": 62250,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/080ff96d.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
-      "referencedBy": "provider:www.expedia.com"
+      "referencedBy": "provider:www.expedia.com",
+      "contentType": "image/jpeg",
+      "bytes": 100753,
+      "filename": "eaf34c7c2199.jpg",
+      "localPath": "assets/originals/eaf34c7c2199.jpg",
+      "optimizedPath": "assets/webp/eaf34c7c2199.webp",
+      "optimizedFilename": "eaf34c7c2199.webp",
+      "optimizedBytes": 76316,
+      "width": 1200,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/deluxe_garden_view_suite_moon_palace_cancun_a419e6c152_fb02265a2f.webp",
-      "referencedBy": "$.rooms[1].images"
+      "referencedBy": "$.rooms[1].images",
+      "contentType": "image/webp",
+      "bytes": 302012,
+      "filename": "6b938ab36f73.webp",
+      "localPath": "assets/originals/6b938ab36f73.webp",
+      "optimizedPath": "assets/webp/6b938ab36f73.webp",
+      "optimizedFilename": "6b938ab36f73.webp",
+      "optimizedBytes": 117512,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bath_view_superior_deluxe_garden_view_moon_palace_cancun_eaeac96e36_5cebd270ee.webp",
-      "referencedBy": "$.rooms[1].images"
+      "referencedBy": "$.rooms[1].images",
+      "contentType": "image/webp",
+      "bytes": 230488,
+      "filename": "d78b91307d74.webp",
+      "localPath": "assets/originals/d78b91307d74.webp",
+      "optimizedPath": "assets/webp/d78b91307d74.webp",
+      "optimizedFilename": "d78b91307d74.webp",
+      "optimizedBytes": 78470,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/mobile_superior_deluxe_garden_view_moon_palace_cancun_364fc186f4.webp",
-      "referencedBy": "$.rooms[1].images"
+      "referencedBy": "$.rooms[1].images",
+      "contentType": "image/webp",
+      "bytes": 152806,
+      "filename": "90b2a95a6671.webp",
+      "localPath": "assets/originals/90b2a95a6671.webp",
+      "optimizedPath": "assets/webp/90b2a95a6671.webp",
+      "optimizedFilename": "90b2a95a6671.webp",
+      "optimizedBytes": 65350,
+      "width": 800,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/jacuzzi_moon_palace_cancun_51f5c862d0_38d6c10f09.webp",
-      "referencedBy": "$.rooms[2].images"
+      "referencedBy": "$.rooms[2].images",
+      "contentType": "image/webp",
+      "bytes": 288318,
+      "filename": "8762fb00f753.webp",
+      "localPath": "assets/originals/8762fb00f753.webp",
+      "optimizedPath": "assets/webp/8762fb00f753.webp",
+      "optimizedFilename": "8762fb00f753.webp",
+      "optimizedBytes": 104244,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/deluxe_garden_view_render_moon_palace_cancun_d9c7ae8b87_a57c3ea773.webp",
-      "referencedBy": "$.rooms[2].images"
+      "referencedBy": "$.rooms[2].images",
+      "contentType": "image/webp",
+      "bytes": 186022,
+      "filename": "f8e5c67b6b99.webp",
+      "localPath": "assets/originals/f8e5c67b6b99.webp",
+      "optimizedPath": "assets/webp/f8e5c67b6b99.webp",
+      "optimizedFilename": "f8e5c67b6b99.webp",
+      "optimizedBytes": 89404,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/jacuzzi_room_view_moon_palace_cancun_6c8c665bfd_f7ddd20341.webp",
-      "referencedBy": "$.rooms[2].images"
+      "referencedBy": "$.rooms[2].images",
+      "contentType": "image/webp",
+      "bytes": 296788,
+      "filename": "8996fc054c70.webp",
+      "localPath": "assets/originals/8996fc054c70.webp",
+      "optimizedPath": "assets/webp/8996fc054c70.webp",
+      "optimizedFilename": "8996fc054c70.webp",
+      "optimizedBytes": 126456,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/room_ocean_view_moon_palace_cancun_b8fef6d39f_3b73b752c7.webp",
-      "referencedBy": "$.rooms[2].images"
+      "referencedBy": "$.rooms[2].images",
+      "contentType": "image/webp",
+      "bytes": 242562,
+      "filename": "3e3534a072d5.webp",
+      "localPath": "assets/originals/3e3534a072d5.webp",
+      "optimizedPath": "assets/webp/3e3534a072d5.webp",
+      "optimizedFilename": "3e3534a072d5.webp",
+      "optimizedBytes": 92738,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bathroom_superior_deluxe_garden_view_moon_palace_cancun_f953ee7f88_043f7ed088.webp",
-      "referencedBy": "$.rooms[2].images"
+      "referencedBy": "$.rooms[2].images",
+      "contentType": "image/webp",
+      "bytes": 274592,
+      "filename": "f60df0c31204.webp",
+      "localPath": "assets/originals/f60df0c31204.webp",
+      "optimizedPath": "assets/webp/f60df0c31204.webp",
+      "optimizedFilename": "f60df0c31204.webp",
+      "optimizedBytes": 92384,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/mobile_superior_deluxe_ocean_view_moon_palace_cancun_e0c4f19dba.webp",
-      "referencedBy": "$.rooms[2].images"
+      "referencedBy": "$.rooms[2].images",
+      "contentType": "image/webp",
+      "bytes": 107338,
+      "filename": "89e4045f5ddd.webp",
+      "localPath": "assets/originals/89e4045f5ddd.webp",
+      "optimizedPath": "assets/webp/89e4045f5ddd.webp",
+      "optimizedFilename": "89e4045f5ddd.webp",
+      "optimizedBytes": 42404,
+      "width": 800,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/concierge_moon_palace_cancun_25a27c04b9_c7376737f7.webp",
-      "referencedBy": "$.rooms[3].images"
+      "referencedBy": "$.rooms[3].images",
+      "contentType": "image/webp",
+      "bytes": 246720,
+      "filename": "c3a59ea67750.webp",
+      "localPath": "assets/originals/c3a59ea67750.webp",
+      "optimizedPath": "assets/webp/c3a59ea67750.webp",
+      "optimizedFilename": "c3a59ea67750.webp",
+      "optimizedBytes": 84390,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/honeymoon_suite_render_moon_palace_cancun_34a61c904c_5bf1bf6e5b.webp",
-      "referencedBy": "$.rooms[3].images"
+      "referencedBy": "$.rooms[3].images",
+      "contentType": "image/webp",
+      "bytes": 225872,
+      "filename": "f4cc5406fc0e.webp",
+      "localPath": "assets/originals/f4cc5406fc0e.webp",
+      "optimizedPath": "assets/webp/f4cc5406fc0e.webp",
+      "optimizedFilename": "f4cc5406fc0e.webp",
+      "optimizedBytes": 91716,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/premier_honeymoon_suite_moon_palace_cancun_f7fbf4bd3d_8563fc8227.webp",
-      "referencedBy": "$.rooms[3].images"
+      "referencedBy": "$.rooms[3].images",
+      "contentType": "image/webp",
+      "bytes": 357494,
+      "filename": "d4872bdc7296.webp",
+      "localPath": "assets/originals/d4872bdc7296.webp",
+      "optimizedPath": "assets/webp/d4872bdc7296.webp",
+      "optimizedFilename": "d4872bdc7296.webp",
+      "optimizedBytes": 135654,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/service_concierge_moon_palace_cancun_926e212072_accafdeae9.webp",
-      "referencedBy": "$.rooms[3].images"
+      "referencedBy": "$.rooms[3].images",
+      "contentType": "image/webp",
+      "bytes": 258682,
+      "filename": "6d3ae687685f.webp",
+      "localPath": "assets/originals/6d3ae687685f.webp",
+      "optimizedPath": "assets/webp/6d3ae687685f.webp",
+      "optimizedFilename": "6d3ae687685f.webp",
+      "optimizedBytes": 92648,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bath_superior_honeymoon_suite_moon_palace_cancun_f95897e4c9_b9d5490e4c.webp",
-      "referencedBy": "$.rooms[3].images"
+      "referencedBy": "$.rooms[3].images",
+      "contentType": "image/webp",
+      "bytes": 205620,
+      "filename": "8ee18d3c26c4.webp",
+      "localPath": "assets/originals/8ee18d3c26c4.webp",
+      "optimizedPath": "assets/webp/8ee18d3c26c4.webp",
+      "optimizedFilename": "8ee18d3c26c4.webp",
+      "optimizedBytes": 66408,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bedroom_honeymoon_suite_moon_palace_cancun_90edde63ae.webp",
-      "referencedBy": "$.rooms[3].images"
+      "referencedBy": "$.rooms[3].images",
+      "contentType": "image/webp",
+      "bytes": 901922,
+      "filename": "57b19a7a3846.webp",
+      "localPath": "assets/originals/57b19a7a3846.webp",
+      "optimizedPath": "assets/webp/57b19a7a3846.webp",
+      "optimizedFilename": "57b19a7a3846.webp",
+      "optimizedBytes": 164716,
+      "width": 1920,
+      "height": 1080,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/luxury_swim_up_suite_moon_palace_cancun_3b6e304124_b38b07ef45.webp",
-      "referencedBy": "$.rooms[4].images"
+      "referencedBy": "$.rooms[4].images",
+      "contentType": "image/webp",
+      "bytes": 212108,
+      "filename": "635bbd8a6105.webp",
+      "localPath": "assets/originals/635bbd8a6105.webp",
+      "optimizedPath": "assets/webp/635bbd8a6105.webp",
+      "optimizedFilename": "635bbd8a6105.webp",
+      "optimizedBytes": 84198,
+      "width": 1080,
+      "height": 813,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/swim_up_suite_render_moon_palace_cancun_877bb5a832_765a48fa06.webp",
-      "referencedBy": "$.rooms[4].images"
+      "referencedBy": "$.rooms[4].images",
+      "contentType": "image/webp",
+      "bytes": 144282,
+      "filename": "16a593d666f7.webp",
+      "localPath": "assets/originals/16a593d666f7.webp",
+      "optimizedPath": "assets/webp/16a593d666f7.webp",
+      "optimizedFilename": "16a593d666f7.webp",
+      "optimizedBytes": 78688,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/swim_up_suite_deck_moon_palace_cancun_e787d396ee_845e718110.webp",
-      "referencedBy": "$.rooms[4].images"
+      "referencedBy": "$.rooms[4].images",
+      "contentType": "image/webp",
+      "bytes": 510440,
+      "filename": "38034b271e3c.webp",
+      "localPath": "assets/originals/38034b271e3c.webp",
+      "optimizedPath": "assets/webp/38034b271e3c.webp",
+      "optimizedFilename": "38034b271e3c.webp",
+      "optimizedBytes": 229552,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/mobile_jacuzzi_room_swim_up_suite_moon_palace_cancun_08a1119cad.webp",
-      "referencedBy": "$.rooms[4].images"
+      "referencedBy": "$.rooms[4].images",
+      "contentType": "image/webp",
+      "bytes": 146862,
+      "filename": "86c430a9fefc.webp",
+      "localPath": "assets/originals/86c430a9fefc.webp",
+      "optimizedPath": "assets/webp/86c430a9fefc.webp",
+      "optimizedFilename": "86c430a9fefc.webp",
+      "optimizedBytes": 67804,
+      "width": 800,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/exclusive_governor_suite_oceanfront_moon_palace_cancun_e2b9dc5352_a6eb802876.webp",
-      "referencedBy": "$.rooms[5].images"
+      "referencedBy": "$.rooms[5].images",
+      "contentType": "image/webp",
+      "bytes": 306830,
+      "filename": "dca09983023f.webp",
+      "localPath": "assets/originals/dca09983023f.webp",
+      "optimizedPath": "assets/webp/dca09983023f.webp",
+      "optimizedFilename": "dca09983023f.webp",
+      "optimizedBytes": 109670,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/governor_suite_render_moon_palace_cancun_25c481827d_0a5ccde586.webp",
-      "referencedBy": "$.rooms[5].images"
+      "referencedBy": "$.rooms[5].images",
+      "contentType": "image/webp",
+      "bytes": 212532,
+      "filename": "44fe7d33a1a4.webp",
+      "localPath": "assets/originals/44fe7d33a1a4.webp",
+      "optimizedPath": "assets/webp/44fe7d33a1a4.webp",
+      "optimizedFilename": "44fe7d33a1a4.webp",
+      "optimizedBytes": 91554,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/exclusive_retreat_governor_oceanfront_suite_moon_palace_cancun_408b6a59d7_7e08501008.webp",
-      "referencedBy": "$.rooms[5].images"
+      "referencedBy": "$.rooms[5].images",
+      "contentType": "image/webp",
+      "bytes": 465274,
+      "filename": "bf01aac758a8.webp",
+      "localPath": "assets/originals/bf01aac758a8.webp",
+      "optimizedPath": "assets/webp/bf01aac758a8.webp",
+      "optimizedFilename": "bf01aac758a8.webp",
+      "optimizedBytes": 206338,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/governor_oceanfront_suite_luxury_room_moon_palace_cancun_19cdeab4ea_e33a05f4e5.webp",
-      "referencedBy": "$.rooms[5].images"
+      "referencedBy": "$.rooms[5].images",
+      "contentType": "image/webp",
+      "bytes": 360956,
+      "filename": "8b2657ac63a1.webp",
+      "localPath": "assets/originals/8b2657ac63a1.webp",
+      "optimizedPath": "assets/webp/8b2657ac63a1.webp",
+      "optimizedFilename": "8b2657ac63a1.webp",
+      "optimizedBytes": 151266,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/relaxing_governor_oceanfront_suite_moon_palace_cancun_81c8e6b067_9717fa63de.webp",
-      "referencedBy": "$.rooms[5].images"
+      "referencedBy": "$.rooms[5].images",
+      "contentType": "image/webp",
+      "bytes": 446112,
+      "filename": "18c422a7d89f.webp",
+      "localPath": "assets/originals/18c422a7d89f.webp",
+      "optimizedPath": "assets/webp/18c422a7d89f.webp",
+      "optimizedFilename": "18c422a7d89f.webp",
+      "optimizedBytes": 175828,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/luxury_interior_governor_suite_oceanfront_moon_palace_cancun_07182e834a_0078028d09.webp",
-      "referencedBy": "$.rooms[5].images"
+      "referencedBy": "$.rooms[5].images",
+      "contentType": "image/webp",
+      "bytes": 383374,
+      "filename": "594fbf4f7a10.webp",
+      "localPath": "assets/originals/594fbf4f7a10.webp",
+      "optimizedPath": "assets/webp/594fbf4f7a10.webp",
+      "optimizedFilename": "594fbf4f7a10.webp",
+      "optimizedBytes": 160090,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/deluxe_bathroom_governor_suite_oceanfront_moon_palace_cancun_5d6929e9c2_eee688643e.webp",
-      "referencedBy": "$.rooms[5].images"
+      "referencedBy": "$.rooms[5].images",
+      "contentType": "image/webp",
+      "bytes": 219468,
+      "filename": "d129a9f56b2c.webp",
+      "localPath": "assets/originals/d129a9f56b2c.webp",
+      "optimizedPath": "assets/webp/d129a9f56b2c.webp",
+      "optimizedFilename": "d129a9f56b2c.webp",
+      "optimizedBytes": 69322,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/luxury_bathroom_governor_suite_oceanfront_moon_palace_cancun_9626e5e21b_8f182cbbc0.webp",
-      "referencedBy": "$.rooms[5].images"
+      "referencedBy": "$.rooms[5].images",
+      "contentType": "image/webp",
+      "bytes": 232760,
+      "filename": "6f1e8361dd7f.webp",
+      "localPath": "assets/originals/6f1e8361dd7f.webp",
+      "optimizedPath": "assets/webp/6f1e8361dd7f.webp",
+      "optimizedFilename": "6f1e8361dd7f.webp",
+      "optimizedBytes": 78154,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/governor_suite_living_room_moon_palace_cancun_9ca9197caf.webp",
-      "referencedBy": "$.rooms[5].images"
+      "referencedBy": "$.rooms[5].images",
+      "contentType": "image/webp",
+      "bytes": 1122242,
+      "filename": "e73ac97f05cd.webp",
+      "localPath": "assets/originals/e73ac97f05cd.webp",
+      "optimizedPath": "assets/webp/e73ac97f05cd.webp",
+      "optimizedFilename": "e73ac97f05cd.webp",
+      "optimizedBytes": 186528,
+      "width": 1920,
+      "height": 1080,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/family_deluxe_room_bedroom_moon_palace_cancun_b4d544185a_3663144a5e.webp",
-      "referencedBy": "$.rooms[6].images"
+      "referencedBy": "$.rooms[6].images",
+      "contentType": "image/webp",
+      "bytes": 320336,
+      "filename": "63ac398cd654.webp",
+      "localPath": "assets/originals/63ac398cd654.webp",
+      "optimizedPath": "assets/webp/63ac398cd654.webp",
+      "optimizedFilename": "63ac398cd654.webp",
+      "optimizedBytes": 129058,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/family_deluxe_room_render_moon_palace_cancun_57ffce3401_f325f6322a.webp",
-      "referencedBy": "$.rooms[6].images"
+      "referencedBy": "$.rooms[6].images",
+      "contentType": "image/webp",
+      "bytes": 212568,
+      "filename": "08c559d1c89e.webp",
+      "localPath": "assets/originals/08c559d1c89e.webp",
+      "optimizedPath": "assets/webp/08c559d1c89e.webp",
+      "optimizedFilename": "08c559d1c89e.webp",
+      "optimizedBytes": 102996,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/mobile_double_beds_family_deluxe_room_moon_palace_cancun_170b11a588.webp",
-      "referencedBy": "$.rooms[6].images"
+      "referencedBy": "$.rooms[6].images",
+      "contentType": "image/webp",
+      "bytes": 125902,
+      "filename": "1f9b6b9ea260.webp",
+      "localPath": "assets/originals/1f9b6b9ea260.webp",
+      "optimizedPath": "assets/webp/1f9b6b9ea260.webp",
+      "optimizedFilename": "1f9b6b9ea260.webp",
+      "optimizedBytes": 57650,
+      "width": 800,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/living_room_view_presidential_suite_moon_palace_cancun_e1cb393cf0_c335b389a4.webp",
-      "referencedBy": "$.rooms[7].images"
+      "referencedBy": "$.rooms[7].images",
+      "contentType": "image/webp",
+      "bytes": 360652,
+      "filename": "d878a72910a5.webp",
+      "localPath": "assets/originals/d878a72910a5.webp",
+      "optimizedPath": "assets/webp/d878a72910a5.webp",
+      "optimizedFilename": "d878a72910a5.webp",
+      "optimizedBytes": 171646,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/presidential_suite_render_moon_palace_cancun_efe46b1fba_cd435bb2e3.webp",
-      "referencedBy": "$.rooms[7].images"
+      "referencedBy": "$.rooms[7].images",
+      "contentType": "image/webp",
+      "bytes": 265326,
+      "filename": "90de6d9976e2.webp",
+      "localPath": "assets/originals/90de6d9976e2.webp",
+      "optimizedPath": "assets/webp/90de6d9976e2.webp",
+      "optimizedFilename": "90de6d9976e2.webp",
+      "optimizedBytes": 120846,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bedroom_presidential_suite_moon_palace_cancun_353bba62d0_2ae0446de4.webp",
-      "referencedBy": "$.rooms[7].images"
+      "referencedBy": "$.rooms[7].images",
+      "contentType": "image/webp",
+      "bytes": 327072,
+      "filename": "b2d987494a49.webp",
+      "localPath": "assets/originals/b2d987494a49.webp",
+      "optimizedPath": "assets/webp/b2d987494a49.webp",
+      "optimizedFilename": "b2d987494a49.webp",
+      "optimizedBytes": 124270,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bathroom_presidential_suite_moon_palace_cancun_0330e9592c_35dd704e83.webp",
-      "referencedBy": "$.rooms[7].images"
+      "referencedBy": "$.rooms[7].images",
+      "contentType": "image/webp",
+      "bytes": 311242,
+      "filename": "f5382321b495.webp",
+      "localPath": "assets/originals/f5382321b495.webp",
+      "optimizedPath": "assets/webp/f5382321b495.webp",
+      "optimizedFilename": "f5382321b495.webp",
+      "optimizedBytes": 113832,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/mobile_dining_room_view_presidential_suite_moon_palace_cancun_998adc906e.webp",
-      "referencedBy": "$.rooms[7].images"
+      "referencedBy": "$.rooms[7].images",
+      "contentType": "image/webp",
+      "bytes": 193052,
+      "filename": "d0004de70b95.webp",
+      "localPath": "assets/originals/d0004de70b95.webp",
+      "optimizedPath": "assets/webp/d0004de70b95.webp",
+      "optimizedFilename": "d0004de70b95.webp",
+      "optimizedBytes": 98644,
+      "width": 800,
+      "height": 800,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/luxury_junior_suite_golf_moon_palace_cancun_9c952fb3ba_99b69887d1.webp",
-      "referencedBy": "$.rooms[8].images"
+      "referencedBy": "$.rooms[8].images",
+      "contentType": "image/webp",
+      "bytes": 262314,
+      "filename": "54ff4bd1ab09.webp",
+      "localPath": "assets/originals/54ff4bd1ab09.webp",
+      "optimizedPath": "assets/webp/54ff4bd1ab09.webp",
+      "optimizedFilename": "54ff4bd1ab09.webp",
+      "optimizedBytes": 118454,
+      "width": 1080,
+      "height": 813,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/junior_suite_golf_course_moon_palace_cancun_6ea6522704_9f6ff19e81.webp",
-      "referencedBy": "$.rooms[8].images"
+      "referencedBy": "$.rooms[8].images",
+      "contentType": "image/webp",
+      "bytes": 212466,
+      "filename": "5d2df2f010b2.webp",
+      "localPath": "assets/originals/5d2df2f010b2.webp",
+      "optimizedPath": "assets/webp/5d2df2f010b2.webp",
+      "optimizedFilename": "5d2df2f010b2.webp",
+      "optimizedBytes": 92550,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/family_deluxe_room_bathroom_moon_palace_cancun_bd645dc93a_9615280b1f.webp",
-      "referencedBy": "$.rooms[8].images"
+      "referencedBy": "$.rooms[8].images",
+      "contentType": "image/webp",
+      "bytes": 261040,
+      "filename": "1d7cb40932d1.webp",
+      "localPath": "assets/originals/1d7cb40932d1.webp",
+      "optimizedPath": "assets/webp/1d7cb40932d1.webp",
+      "optimizedFilename": "1d7cb40932d1.webp",
+      "optimizedBytes": 89572,
+      "width": 1620,
+      "height": 990,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/two_bedrooms_suite_golf_course_moon_palace_cancun_e73c220429_18b120a1a1_04ac47f98a.webp",
-      "referencedBy": "$.rooms[9].images"
+      "referencedBy": "$.rooms[9].images",
+      "contentType": "image/webp",
+      "bytes": 623008,
+      "filename": "32136ece8061.webp",
+      "localPath": "assets/originals/32136ece8061.webp",
+      "optimizedPath": "assets/webp/32136ece8061.webp",
+      "optimizedFilename": "32136ece8061.webp",
+      "optimizedBytes": 153582,
+      "width": 1800,
+      "height": 1080,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/mpc_2_bedroom_suite_golf_room_list_7a266ebb82.webp",
-      "referencedBy": "$.rooms[9].images"
+      "referencedBy": "$.rooms[9].images",
+      "contentType": "image/webp",
+      "bytes": 131286,
+      "filename": "e9e8eeb02cdf.webp",
+      "localPath": "assets/originals/e9e8eeb02cdf.webp",
+      "optimizedPath": "assets/webp/e9e8eeb02cdf.webp",
+      "optimizedFilename": "e9e8eeb02cdf.webp",
+      "optimizedBytes": 69406,
+      "width": 1000,
+      "height": 750,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bed_two_bedrooms_suite_golf_course_moon_palace_nizuc_8fc67807ef_630046a591_d2ea5109ea.webp",
-      "referencedBy": "$.rooms[9].images"
+      "referencedBy": "$.rooms[9].images",
+      "contentType": "image/webp",
+      "bytes": 3081962,
+      "filename": "5604eae90511.webp",
+      "localPath": "assets/originals/5604eae90511.webp",
+      "optimizedPath": "assets/webp/5604eae90511.webp",
+      "optimizedFilename": "5604eae90511.webp",
+      "optimizedBytes": 184396,
+      "width": 1920,
+      "height": 1152,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/beds_two_bedrooms_suite_golf_course_moon_palace_nizuc_1f32a9f26a_6add2d634c_7b2458342c.webp",
-      "referencedBy": "$.rooms[9].images"
+      "referencedBy": "$.rooms[9].images",
+      "contentType": "image/webp",
+      "bytes": 2998164,
+      "filename": "8e2a19f14348.webp",
+      "localPath": "assets/originals/8e2a19f14348.webp",
+      "optimizedPath": "assets/webp/8e2a19f14348.webp",
+      "optimizedFilename": "8e2a19f14348.webp",
+      "optimizedBytes": 139328,
+      "width": 1920,
+      "height": 1152,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/terrace_two_bedrooms_suite_golf_course_moon_palace_nizuc_5f9a6c3d19_412d932ece_eb3f55ce9c.webp",
-      "referencedBy": "$.rooms[9].images"
+      "referencedBy": "$.rooms[9].images",
+      "contentType": "image/webp",
+      "bytes": 4831870,
+      "filename": "3cd5fbd719a2.webp",
+      "localPath": "assets/originals/3cd5fbd719a2.webp",
+      "optimizedPath": "assets/webp/3cd5fbd719a2.webp",
+      "optimizedFilename": "3cd5fbd719a2.webp",
+      "optimizedBytes": 481078,
+      "width": 1920,
+      "height": 1152,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bath_two_bedrooms_suite_golf_course_moon_palace_nizuc_98df612160_240b64b816_388e8c963e.webp",
-      "referencedBy": "$.rooms[9].images"
+      "referencedBy": "$.rooms[9].images",
+      "contentType": "image/webp",
+      "bytes": 2545178,
+      "filename": "63d0d25ca667.webp",
+      "localPath": "assets/originals/63d0d25ca667.webp",
+      "optimizedPath": "assets/webp/63d0d25ca667.webp",
+      "optimizedFilename": "63d0d25ca667.webp",
+      "optimizedBytes": 83908,
+      "width": 1920,
+      "height": 1152,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bathroom_two_bedrooms_suite_golf_course_moon_palace_nizuc_67044b9bce_0de0594a93_da51f1d017.webp",
-      "referencedBy": "$.rooms[9].images"
+      "referencedBy": "$.rooms[9].images",
+      "contentType": "image/webp",
+      "bytes": 2678704,
+      "filename": "d2e139683fca.webp",
+      "localPath": "assets/originals/d2e139683fca.webp",
+      "optimizedPath": "assets/webp/d2e139683fca.webp",
+      "optimizedFilename": "d2e139683fca.webp",
+      "optimizedBytes": 89738,
+      "width": 1920,
+      "height": 1152,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/superior_honeymoon_suite_moon_palace_nizuc_cancun_d8c3892f14_18a6f98d3e.webp",
-      "referencedBy": "$.rooms[10].images"
+      "referencedBy": "$.rooms[10].images",
+      "contentType": "image/webp",
+      "bytes": 207396,
+      "filename": "6bf05af09264.webp",
+      "localPath": "assets/originals/6bf05af09264.webp",
+      "optimizedPath": "assets/webp/6bf05af09264.webp",
+      "optimizedFilename": "6bf05af09264.webp",
+      "optimizedBytes": 79976,
+      "width": 1080,
+      "height": 813,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/couple_at_noir_night_club_moon_palace_cancun_4e6fb558b5_ca28166a2f.webp",
-      "referencedBy": "$.restaurants[6].images"
+      "referencedBy": "$.restaurants[6].images",
+      "contentType": "image/webp",
+      "bytes": 188136,
+      "filename": "2fb7b0fe9ffb.webp",
+      "localPath": "assets/originals/2fb7b0fe9ffb.webp",
+      "optimizedPath": "assets/webp/2fb7b0fe9ffb.webp",
+      "optimizedFilename": "2fb7b0fe9ffb.webp",
+      "optimizedBytes": 63472,
+      "width": 1080,
+      "height": 813,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/luxury_wedding_bride_celebration_moon_palace_cancun_655ace78ff.webp",
-      "referencedBy": "$.weddingVenues[3].images"
+      "referencedBy": "$.weddingVenues[3].images",
+      "contentType": "image/webp",
+      "bytes": 271494,
+      "filename": "e8bfaf7a6234.webp",
+      "localPath": "assets/originals/e8bfaf7a6234.webp",
+      "optimizedPath": "assets/webp/e8bfaf7a6234.webp",
+      "optimizedFilename": "e8bfaf7a6234.webp",
+      "optimizedBytes": 104894,
+      "width": 900,
+      "height": 1200,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/bride_and_groom_moon_palace_cancun_505f5b909c.webp",
-      "referencedBy": "$.weddingVenues[3].images"
+      "referencedBy": "$.weddingVenues[3].images",
+      "contentType": "image/webp",
+      "bytes": 148808,
+      "filename": "0b1430cf666b.webp",
+      "localPath": "assets/originals/0b1430cf666b.webp",
+      "optimizedPath": "assets/webp/0b1430cf666b.webp",
+      "optimizedFilename": "0b1430cf666b.webp",
+      "optimizedBytes": 55332,
+      "width": 900,
+      "height": 1200,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/wedding_party_luxury_vibes_moon_palace_cancun_13a05602d5.webp",
-      "referencedBy": "$.weddingVenues[3].images"
+      "referencedBy": "$.weddingVenues[3].images",
+      "contentType": "image/webp",
+      "bytes": 276598,
+      "filename": "4a57e3884aba.webp",
+      "localPath": "assets/originals/4a57e3884aba.webp",
+      "optimizedPath": "assets/webp/4a57e3884aba.webp",
+      "optimizedFilename": "4a57e3884aba.webp",
+      "optimizedBytes": 95992,
+      "width": 900,
+      "height": 1200,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/luxury_family_vacations_palace_meetings_8ebc95d2b3.webp",
-      "referencedBy": "$.meetingVenues[0].images"
+      "referencedBy": "$.meetingVenues[0].images",
+      "contentType": "image/webp",
+      "bytes": 1004498,
+      "filename": "5d100046637e.webp",
+      "localPath": "assets/originals/5d100046637e.webp",
+      "optimizedPath": "assets/webp/5d100046637e.webp",
+      "optimizedFilename": "5d100046637e.webp",
+      "optimizedBytes": 262186,
+      "width": 1440,
+      "height": 1920,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/wifi_work_resort_all_inclusive_palace_meetings_cc0bebcda3_315621bc42.webp",
-      "referencedBy": "$.meetingVenues[0].images"
+      "referencedBy": "$.meetingVenues[0].images",
+      "contentType": "image/webp",
+      "bytes": 263260,
+      "filename": "cea02bfca447.webp",
+      "localPath": "assets/originals/cea02bfca447.webp",
+      "optimizedPath": "assets/webp/cea02bfca447.webp",
+      "optimizedFilename": "cea02bfca447.webp",
+      "optimizedBytes": 92750,
+      "width": 1350,
+      "height": 900,
+      "format": "webp"
     },
     {
       "url": "https://media.moonpalacecancun.com/content_align_1728x1296_2b6ba25c53_cdfafcef8a.webp",
-      "referencedBy": "$.meetingVenues[3].images"
+      "referencedBy": "$.meetingVenues[3].images",
+      "contentType": "image/webp",
+      "bytes": 447940,
+      "filename": "c0d529c37812.webp",
+      "localPath": "assets/originals/c0d529c37812.webp",
+      "optimizedPath": "assets/webp/c0d529c37812.webp",
+      "optimizedFilename": "c0d529c37812.webp",
+      "optimizedBytes": 159096,
+      "width": 1728,
+      "height": 1296,
+      "format": "webp"
     }
   ],
   "reviews": [

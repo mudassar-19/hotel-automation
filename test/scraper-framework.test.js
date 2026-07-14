@@ -48,7 +48,8 @@ test('provider extractors normalize Expedia and Destify specialties', () => {
   assert.equal(expedia.reviews[0].reviewCount, 1007);
   assert.equal(expedia.pricing[0].amount, 472);
   const destify = extractDestify('<h2>Wedding Packages</h2><h3>Beach Ceremony Venue</h3><img src="https://destify.example/wedding.jpg">', 'https://destify.com/hotel');
-  assert.equal(destify.weddingInformation.length, 2);
+  assert.equal(destify.weddingInformation.length, 1);
+  assert.equal(destify.weddingVenues.length, 1);
   assert.equal(destify.imageAssets.length, 1);
 });
 

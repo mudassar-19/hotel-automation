@@ -1,4 +1,6 @@
 const { slugify } = require('../utils/extractor');
+const { chromium } = require('playwright');
+const { extractCards, normalize, isEntityName } = require('./official/generic');
 function decode(value) { return value.replace(/&amp;/gi, '&').replace(/&#x27;|&#39;/gi, "'").replace(/&quot;/gi, '"').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
 function extractImages(html, sourceUrl, limit = 40) {
   return [...new Set([...html.matchAll(/(?:src|content)=["'](https?:\/\/[^"']+\.(?:jpe?g|png|webp)(?:\?[^"']*)?)["']/gi)].map((match) => decode(match[1])))]
@@ -15,6 +17,18 @@ function extractExpedia(html, sourceUrl) {
 }
 function extractDestify(html, sourceUrl) {
   const headings = [...html.matchAll(/<h[2-4][^>]*>([\s\S]*?)<\/h[2-4]>/gi)].map((match) => decode(match[1])).filter((value) => /wedding|package|venue|ceremony|reception/i.test(value));
-  return { weddingInformation: [...new Set(headings)].map((name) => ({ name, slug: slugify(name), sourceUrl })), imageAssets: extractImages(html, sourceUrl) };
+  const unique = [...new Set(headings)];
+  return {
+    weddingVenues: unique.filter((name) => /venue$/i.test(name) && !/^wedding venues?$/i.test(name)).map((name) => ({ name, slug: slugify(name), description: null, capacity: null, setting: null, images: [], sourceUrl })),
+    weddingInformation: unique.filter((name) => !/venue$/i.test(name) && !/^wedding venues?$/i.test(name)).map((name) => ({ name, slug: slugify(name), sourceUrl })),
+    imageAssets: extractImages(html, sourceUrl),
+  };
 }
-module.exports = { extractExpedia, extractDestify, extractImages };
+async function extractProviderEntities(html, sourceUrl, categories) {
+  const browser = await chromium.launch({ headless: true }); const page = await browser.newPage(); const result = {};
+  try {
+    for (const category of categories) result[category] = (await extractCards(page, html, sourceUrl, category)).filter((card) => isEntityName(category, card.name)).map((card) => normalize(category, card));
+  } finally { await browser.close(); }
+  return result;
+}
+module.exports = { extractExpedia, extractDestify, extractImages, extractProviderEntities };

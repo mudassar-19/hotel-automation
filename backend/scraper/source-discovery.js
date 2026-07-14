@@ -1,9 +1,10 @@
 const { detectSource } = require('./detector');
 const { fetchRenderedHtml } = require('../services/scrapingbee');
 const { readConfig } = require('../config/env');
+const dns = require('node:dns').promises;
 
 const BLOCKED_OFFICIAL_HOSTS = ['expedia.', 'destify.', 'booking.', 'hotels.', 'tripadvisor.', 'travelocity.', 'orbitz.', 'priceline.', 'kayak.', 'facebook.', 'instagram.', 'youtube.', 'wikipedia.'];
-function tokens(value) { return new Set(String(value || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((token) => token.length > 2 && !['hotel', 'resort', 'spa', 'inclusive', 'adults', 'only'].includes(token))); }
+function tokens(value) { return new Set(String(value || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((token) => token.length > 2 && !['hotel', 'resort', 'spa', 'all', 'inclusive', 'family', 'luxury', 'adults', 'only'].includes(token))); }
 function nameScore(name, text) {
   const wanted = tokens(name); const found = tokens(text);
   const compactName = [...wanted].join(''); const compactText = String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -50,7 +51,7 @@ async function discoverSources(inputUrl, hotelName, options = {}) {
       const compact = [...tokens(hotelName)].join('');
       if (compact.length >= 8) {
         for (const inferred of [`https://www.${compact}.com/`, `https://${compact}.com/`]) {
-          try { const response = await fetch(inferred, { method: 'HEAD', redirect: 'follow', signal: AbortSignal.timeout(10000) }); if (response.ok) { candidate = response.url; break; } } catch { /* try next inferred domain */ }
+          try { await dns.lookup(new URL(inferred).hostname); candidate = inferred; break; } catch { /* try next inferred domain */ }
         }
       }
     }
