@@ -1,8 +1,20 @@
-const { scrape } = require('../pipeline/scrape');
+const { buildHotelContext } = require('./hotel-context');
+const { fetchRenderedHtml } = require('../services/scrapingbee');
+const { readConfig } = require('../config/env');
 
 async function scrapeProviderContext(url, source, options = {}) {
-  const context = await scrape(url, options.scraper);
-  const warnings = [...context.diagnostics.warnings, `${source} adapter extracted context only; provider-specific collections require authorized page/API access.`];
-  return { context, warnings };
+  const config = readConfig();
+  if (!config.scraper.apiKey) throw new Error('SCRAPER_API_KEY is required for Expedia and Destify adapters.');
+  const modes = source === 'expedia' ? ['premium', 'stealth'] : ['premium'];
+  let rendered; let lastError;
+  for (const mode of modes) {
+    try {
+      rendered = await fetchRenderedHtml(url, { apiKey: config.scraper.apiKey, timeout: Math.max(config.scraperTimeoutMs, 140000), premiumProxy: mode === 'premium', stealthProxy: mode === 'stealth', countryCode: config.scraper.countryCode, waitMs: config.scraper.waitMs });
+      break;
+    } catch (error) { lastError = error; if (![403, 429].includes(error.httpStatus) || mode === modes.at(-1)) throw error; }
+  }
+  if (!rendered) throw lastError;
+  const context = await buildHotelContext(url, { html: rendered.html, httpStatus: rendered.httpStatus, transport: `scrapingbee-${source}` });
+  return { context, html: rendered.html, warnings: [...context.diagnostics.warnings], cost: rendered.cost };
 }
 module.exports = { scrapeProviderContext };

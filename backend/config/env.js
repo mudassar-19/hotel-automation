@@ -18,7 +18,11 @@ function readConfig(env = process.env) {
       applicationPassword: env.WORDPRESS_APPLICATION_PASSWORD || null,
       allowWrite: env.ALLOW_WRITE === 'true',
     },
-    scraper: { provider: env.SCRAPER_PROVIDER || 'playwright', apiKey: env.SCRAPER_API_KEY || null },
+    scraper: {
+      provider: env.SCRAPER_PROVIDER || 'playwright', apiKey: env.SCRAPER_API_KEY || null,
+      proxyMode: env.SCRAPER_PROXY_MODE || 'auto', countryCode: env.SCRAPER_COUNTRY_CODE || 'us',
+      waitMs: Number.parseInt(env.SCRAPER_WAIT_MS || '3000', 10),
+    },
   });
 }
 

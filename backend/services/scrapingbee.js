@@ -10,6 +10,9 @@ async function fetchRenderedHtml(targetUrl, options = {}) {
     transparent_status_code: 'true',
   });
   if (options.premiumProxy) query.set('premium_proxy', 'true');
+  if (options.stealthProxy) query.set('stealth_proxy', 'true');
+  if (options.countryCode) query.set('country_code', options.countryCode);
+  if (options.waitMs) query.set('wait', String(options.waitMs));
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), options.timeout || 140_000);
   try {
@@ -22,6 +25,8 @@ async function fetchRenderedHtml(targetUrl, options = {}) {
       const error = new Error(`ScrapingBee-rendered request returned HTTP ${response.status}.`);
       error.code = 'SCRAPINGBEE_REQUEST_FAILED';
       error.httpStatus = response.status;
+      error.responseBody = html.slice(0, 500);
+      error.cost = Number(response.headers.get('spb-cost')) || null;
       throw error;
     }
     return {

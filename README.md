@@ -49,7 +49,7 @@ Multi-source mode accepts official, Expedia, and Destify URLs for the same hotel
 npm run scrape:multi -- https://official.example/hotel https://www.expedia.com/example https://destify.com/example --skip-images
 ```
 
-The source detector selects an adapter, every adapter returns the common contract, and the merger applies the priority `official > Expedia > Destify` while retaining Expedia reviews/pricing and Destify wedding information. Provider adapters do not bypass authentication, anti-bot controls, or provider terms; authorized API/page access is still required for provider-specific collections.
+The source detector selects an adapter, every adapter returns the common contract, and the merger applies the priority `official > Expedia > Destify` while retaining Expedia review/pricing summaries and Destify wedding information. ScrapingBee uses premium proxies for Destify and automatically escalates Expedia from premium to stealth after a 403/429 response. Stealth requests consume substantially more credits. The adapters do not bypass authentication or access private data.
 
 ## Project layout
 
