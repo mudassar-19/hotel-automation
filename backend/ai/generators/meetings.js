@@ -1,1 +1,1 @@
-const { enrichEntities } = require('../generator-factory'); module.exports = { generateMeetings: (record, options) => enrichEntities(record, 'meetingVenues', 'meetings/content', options) };
+const { enrichEntities } = require('../generator-factory'); const { meetingBatch } = require('../schemas'); module.exports = { generateMeetings: (record, options) => enrichEntities(record, 'meetingVenues', 'meetings/content', options, meetingBatch) };

@@ -3,12 +3,12 @@ const { generateStructured } = require('./openai');
 const { entityBatch } = require('./schemas');
 const { compactEntity } = require('./context');
 
-async function enrichEntities(record, key, promptName, options = {}) {
+async function enrichEntities(record, key, promptName, options = {}, schema = entityBatch) {
   const entities = record[key] || []; if (!entities.length) return record;
   const bySlug = new Map(); const size = options.entityBatchSize || 8;
   async function generateBatch(batch) {
     const prompt = await loadPrompt(promptName, { hotel: record.hotel, items: batch.map(compactEntity) });
-    const generated = await generateStructured({ prompt, schema: entityBatch, schemaName: `${key}_content`, ...options });
+    const generated = await generateStructured({ prompt, schema, schemaName: `${key}_content`, ...options });
     for (const item of generated.items) bySlug.set(item.slug, item);
   }
   for (let index = 0; index < entities.length; index += size) await generateBatch(entities.slice(index, index + size));

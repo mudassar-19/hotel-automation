@@ -8,7 +8,7 @@ async function generateStructured({ prompt, schema, schemaName, client, model, a
   const openai = client || new OpenAI({ apiKey }); let lastError;
   for (let attempt = 1; attempt <= attempts; attempt += 1) {
     try {
-      const response = await openai.responses.create({ model: model || config.openai.model || 'gpt-4o-mini', input: prompt, text: { format: { type: 'json_schema', name: schemaName, strict: true, schema } } });
+      const response = await openai.responses.create({ model: model || config.openai.model || 'gpt-5.5', input: prompt, reasoning: { effort: 'low' }, text: { format: { type: 'json_schema', name: schemaName, strict: true, schema } } });
       if (!response.output_text) throw new Error('OpenAI returned no structured output.');
       logger.info('AI generation completed', { schemaName, model: response.model, inputTokens: response.usage?.input_tokens, outputTokens: response.usage?.output_tokens, totalTokens: response.usage?.total_tokens });
       return JSON.parse(response.output_text);
