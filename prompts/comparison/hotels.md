@@ -1,0 +1,1 @@
+Create comparison content only for competitor hotels explicitly present in the record or its comparison/source data. Never invent competitors or their features. If none are supplied, return an empty comparisons array. Record: {{record}}

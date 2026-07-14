@@ -17,6 +17,13 @@
     "pricing": { "type": "array", "items": { "type": "object" } },
     "weddingInformation": { "type": "array", "items": { "type": "object" } },
     "events": { "type": "array", "items": { "type": "object" } },
+    "homepage": { "type": "object" },
+    "faqs": { "type": "array", "items": { "type": "object" } },
+    "blogs": { "type": "array", "items": { "type": "object" } },
+    "comparisons": { "type": "array", "items": { "type": "object" } },
+    "seo": { "type": "object" },
+    "ai": { "type": "object" },
+    "comparisonHotels": { "type": "array", "items": { "type": "object" } },
     "sources": { "type": "array", "items": { "type": "object", "required": ["type", "url", "retrievedAt"], "properties": { "type": { "enum": ["official", "expedia", "destify"] }, "url": { "type": "string", "pattern": "^https?://" }, "retrievedAt": { "type": "string" } } } },
     "validation": { "type": "object", "additionalProperties": false, "required": ["valid", "validatedAt", "warnings"], "properties": { "valid": { "const": true }, "validatedAt": { "type": "string" }, "warnings": { "type": "array", "items": { "type": "string" } } } }
   },

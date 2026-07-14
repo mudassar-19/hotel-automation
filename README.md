@@ -59,6 +59,16 @@ npm run scrape:auto -- https://secretsakumalresort.com/ --skip-images
 
 Destify is optional. Search discovery and protected provider pages consume ScrapingBee credits; Expedia commonly requires the 75-credit stealth tier.
 
+## Week 3 AI enrichment
+
+After producing a validated raw hotel record, generate CMS-ready AI content independently of WordPress:
+
+```bash
+npm run enrich:hotel -- output/hotel.json
+```
+
+The command writes `output/hotel.enriched.json`. Prompts live under `prompts/`, entity collections are generated in small batches, Responses API structured outputs enforce JSON schemas, and the validator rejects missing or mismatched entity content. Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL` in the ignored local `.env`.
+
 For Expedia input, use the individual hotel URL ending in `.Hotel-Information`. `Hotel-Search?selected=...` URLs are search-session links and are rejected because they can resolve to a list of properties rather than a stable hotel identity.
 
 ## Project layout

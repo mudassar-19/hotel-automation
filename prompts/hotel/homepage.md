@@ -1,0 +1,1 @@
+Create CMS-ready homepage copy from this verified hotel record. Do not invent facilities, distances, awards, policies, or transfer details. Clearly avoid unsupported claims. Return all requested sections. Record: {{record}}
