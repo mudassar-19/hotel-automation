@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": { "officialUrl": "https://example.com/hotel", "expediaUrl": null, "destifyUrl": null, "collectedAt": null },
+  "hotel": {
+    "name": "Example Hotel",
+    "brand": null,
+    "address": "Replace with verified address",
+    "city": "Replace with city",
+    "country": "Replace with country",
+    "latitude": null,
+    "longitude": null,
+    "description": null,
+    "heroImage": null
+  },
+  "rooms": [],
+  "restaurants": [],
+  "meetingVenues": [],
+  "weddingVenues": [],
+  "images": [],
+  "blogs": [],
+  "comparisonHotels": []
+}
