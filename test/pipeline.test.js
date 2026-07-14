@@ -5,10 +5,11 @@ const { processHotel } = require('../backend/pipeline/process-hotel');
 function context() {
   const timestamp = new Date().toISOString();
   return {
-    schemaVersion: '1.0.0', source: { url: 'https://example.com/', retrievedAt: timestamp },
+    schemaVersion: '1.1.0',
+    source: { requestedUrl: 'https://example.com/', finalUrl: 'https://example.com/', canonicalUrl: null, httpStatus: 200, retrievedAt: timestamp },
     lifecycle: { status: 'scraped', createdAt: timestamp, updatedAt: timestamp, completedAt: null },
-    hotel: { name: 'Example Hotel', brand: null, description: null, address: null, destination: null, latitude: null, longitude: null },
-    images: [], amenities: [],
+    hotel: { name: 'Example Hotel', brand: null, description: null, address: null, destination: null, country: null, coordinates: { latitude: null, longitude: null }, amenities: [], heroImages: [] },
+    diagnostics: { jsonLdEntities: 0, invalidJsonLdBlocks: 0, warnings: [] },
   };
 }
 

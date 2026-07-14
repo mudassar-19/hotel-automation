@@ -1,67 +1,140 @@
 const { chromium } = require('playwright');
 
+const HOTEL_TYPES = new Set(['hotel', 'resort', 'lodgingbusiness']);
+
 function flattenJsonLd(value) {
   if (Array.isArray(value)) return value.flatMap(flattenJsonLd);
   if (!value || typeof value !== 'object') return [];
   return value['@graph'] ? flattenJsonLd(value['@graph']) : [value];
 }
 
-function typeIncludes(value, expected) {
-  const types = Array.isArray(value) ? value : [value];
-  return types.some((type) => typeof type === 'string' && expected.includes(type.toLowerCase()));
+function hasHotelType(value) {
+  return (Array.isArray(value) ? value : [value])
+    .some((type) => typeof type === 'string' && HOTEL_TYPES.has(type.toLowerCase()));
+}
+
+function clean(value) {
+  return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() || null : null;
 }
 
 function normalizeAddress(address) {
   if (!address) return null;
-  if (typeof address === 'string') return address.trim() || null;
-  return [address.streetAddress, address.addressLocality, address.addressRegion, address.postalCode, address.addressCountry]
-    .filter(Boolean).join(', ') || null;
+  if (typeof address === 'string') return clean(address);
+  return clean([address.streetAddress, address.addressLocality, address.addressRegion, address.postalCode, normalizeCountry(address.addressCountry)]
+    .filter(Boolean).join(', '));
+}
+
+function normalizeCountry(country) {
+  if (!country) return null;
+  return clean(typeof country === 'string' ? country : country.name);
+}
+
+function numberOrNull(value, minimum, maximum) {
+  if (value === null || value === undefined || value === '') return null;
+  const number = Number(value);
+  return Number.isFinite(number) && number >= minimum && number <= maximum ? number : null;
+}
+
+function absoluteUrl(value, baseUrl) {
+  const candidate = typeof value === 'string' ? value : value?.url || value?.contentUrl;
+  if (!candidate) return null;
+  try { return new URL(candidate, baseUrl).href; } catch { return null; }
+}
+
+function chooseHotelEntity(nodes) {
+  return nodes.filter((node) => hasHotelType(node['@type']))
+    .sort((a, b) => ['name', 'address', 'geo', 'image', 'amenityFeature']
+      .reduce((score, key) => score + Number(Boolean(b[key])) - Number(Boolean(a[key])), 0))[0] || {};
+}
+
+function assertNotBlocked(raw, response) {
+  const visibleIdentity = clean(`${raw.h1 || ''} ${raw.title || ''}`)?.toLowerCase() || '';
+  const normalized = visibleIdentity.normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
+  const patterns = ['sorry', 'access denied', 'verify you are human', 'captcha', 'request blocked'];
+  if (patterns.some((pattern) => normalized.includes(pattern))) {
+    const error = new Error(`Hotel page was blocked or replaced by an error page (HTTP ${response?.status() || 'unknown'}).`);
+    error.code = 'SCRAPER_BLOCKED';
+    error.httpStatus = response?.status() || null;
+    throw error;
+  }
+}
+
+async function navigateWithRetry(page, url, options) {
+  const attempts = options.attempts || 2;
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await page.goto(url, { waitUntil: 'domcontentloaded', timeout: options.timeout || 30_000 });
+    } catch (error) {
+      lastError = error;
+      if (attempt < attempts) await page.waitForTimeout(options.retryDelayMs || 500);
+    }
+  }
+  throw lastError;
 }
 
 async function buildHotelContext(url, options = {}) {
-  const parsed = new URL(url);
-  if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error('Hotel URL must use HTTP or HTTPS.');
+  const requested = new URL(url);
+  if (!['http:', 'https:'].includes(requested.protocol)) throw new Error('Hotel URL must use HTTP or HTTPS.');
   const createdAt = new Date().toISOString();
-  const browser = await chromium.launch({ headless: true });
+  const ownsBrowser = !options.browser;
+  const browser = options.browser || await chromium.launch({ headless: true });
+  const context = await browser.newContext({ userAgent: options.userAgent || 'HotelAutomationContextBuilder/1.0' });
+  const page = await context.newPage();
+  if (options.blockHeavyResources !== false) {
+    await page.route('**/*', (route) => ['font', 'media'].includes(route.request().resourceType()) ? route.abort() : route.continue());
+  }
   try {
-    const page = await browser.newPage({ userAgent: 'HotelAutomationContextBuilder/1.0' });
-    await page.goto(parsed.href, { waitUntil: 'domcontentloaded', timeout: options.timeout || 30_000 });
+    const response = await navigateWithRetry(page, requested.href, options);
     const raw = await page.evaluate(() => ({
       h1: document.querySelector('h1')?.textContent || null,
       title: document.title || null,
       description: document.querySelector('meta[name="description"]')?.content || document.querySelector('meta[property="og:description"]')?.content || null,
       siteName: document.querySelector('meta[property="og:site_name"]')?.content || null,
       image: document.querySelector('meta[property="og:image"]')?.content || null,
+      canonical: document.querySelector('link[rel="canonical"]')?.href || null,
       jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map((node) => node.textContent),
     }));
+    assertNotBlocked(raw, response);
+    let invalidJsonLdBlocks = 0;
     const nodes = raw.jsonLd.flatMap((text) => {
-      try { return flattenJsonLd(JSON.parse(text)); } catch { return []; }
+      try { return flattenJsonLd(JSON.parse(text)); } catch { invalidJsonLdBlocks += 1; return []; }
     });
-    const entity = nodes.find((node) => typeIncludes(node['@type'], ['hotel', 'resort', 'lodgingbusiness'])) || {};
+    const entity = chooseHotelEntity(nodes);
+    const address = typeof entity.address === 'object' ? entity.address : {};
     const geo = entity.geo || {};
-    const images = [raw.image, ...(Array.isArray(entity.image) ? entity.image : [entity.image])]
-      .map((image) => typeof image === 'string' ? image : image?.url)
-      .filter(Boolean);
-    const amenities = (entity.amenityFeature || []).map((item) => item?.name || item).filter((item) => typeof item === 'string');
+    const finalUrl = page.url();
+    const heroImages = [raw.image, ...(Array.isArray(entity.image) ? entity.image : [entity.image])]
+      .map((image) => absoluteUrl(image, finalUrl)).filter(Boolean);
+    const amenities = (Array.isArray(entity.amenityFeature) ? entity.amenityFeature : [])
+      .filter((item) => item?.value !== false).map((item) => clean(item?.name || item)).filter(Boolean);
+    const name = clean(entity.name || raw.h1 || raw.siteName || raw.title);
+    if (!name) throw new Error('No hotel name could be extracted.');
+    const warnings = [];
+    if (!hasHotelType(entity['@type'])) warnings.push('No Hotel/Resort JSON-LD entity found; metadata fallback used.');
+    if (!normalizeAddress(entity.address)) warnings.push('Address was not found.');
+    if (invalidJsonLdBlocks) warnings.push(`${invalidJsonLdBlocks} malformed JSON-LD block(s) ignored.`);
     const updatedAt = new Date().toISOString();
     return {
-      schemaVersion: '1.0.0',
-      source: { url: parsed.href, retrievedAt: updatedAt },
+      schemaVersion: '1.1.0',
+      source: { requestedUrl: requested.href, finalUrl, canonicalUrl: absoluteUrl(raw.canonical, finalUrl), httpStatus: response?.status() || null, retrievedAt: updatedAt },
       lifecycle: { status: 'scraped', createdAt, updatedAt, completedAt: null },
       hotel: {
-        name: String(entity.name || raw.h1 || raw.siteName || raw.title || '').replace(/\s+/g, ' ').trim(),
-        brand: typeof entity.brand === 'string' ? entity.brand : entity.brand?.name || null,
-        description: entity.description || raw.description || null,
+        name,
+        brand: clean(typeof entity.brand === 'string' ? entity.brand : entity.brand?.name || entity.parentOrganization?.name),
+        destination: clean(address.addressLocality),
+        country: normalizeCountry(address.addressCountry),
         address: normalizeAddress(entity.address),
-        destination: entity.address?.addressLocality || null,
-        latitude: Number.isFinite(Number(geo.latitude)) ? Number(geo.latitude) : null,
-        longitude: Number.isFinite(Number(geo.longitude)) ? Number(geo.longitude) : null,
+        coordinates: { latitude: numberOrNull(geo.latitude, -90, 90), longitude: numberOrNull(geo.longitude, -180, 180) },
+        description: clean(entity.description || raw.description),
+        amenities: [...new Set(amenities)],
+        heroImages: [...new Set(heroImages)],
       },
-      images: [...new Set(images)],
-      amenities: [...new Set(amenities)],
+      diagnostics: { jsonLdEntities: nodes.length, invalidJsonLdBlocks, warnings },
     };
   } finally {
-    await browser.close();
+    await context.close();
+    if (ownsBrowser) await browser.close();
   }
 }
 
