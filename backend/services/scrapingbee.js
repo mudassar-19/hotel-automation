@@ -4,7 +4,7 @@ async function fetchRenderedHtml(targetUrl, options = {}) {
   if (!options.apiKey) throw new Error('SCRAPER_API_KEY is required for ScrapingBee fallback.');
   const query = new URLSearchParams({
     url: targetUrl,
-    render_js: 'true',
+    render_js: options.renderJs === false ? 'false' : 'true',
     wait_browser: 'domcontentloaded',
     block_resources: 'true',
     transparent_status_code: 'true',
@@ -13,6 +13,7 @@ async function fetchRenderedHtml(targetUrl, options = {}) {
   if (options.stealthProxy) query.set('stealth_proxy', 'true');
   if (options.countryCode) query.set('country_code', options.countryCode);
   if (options.waitMs) query.set('wait', String(options.waitMs));
+  if (options.customGoogle) query.set('custom_google', 'true');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), options.timeout || 140_000);
   try {

@@ -51,6 +51,14 @@ npm run scrape:multi -- https://official.example/hotel https://www.expedia.com/e
 
 The source detector selects an adapter, every adapter returns the common contract, and the merger applies the priority `official > Expedia > Destify` while retaining Expedia review/pricing summaries and Destify wedding information. ScrapingBee uses premium proxies for Destify and automatically escalates Expedia from premium to stealth after a 403/429 response. Stealth requests consume substantially more credits. The adapters do not bypass authentication or access private data.
 
+Automatic discovery accepts one official, Expedia, or Destify URL, identifies the hotel, searches for the other source pages, and merges the sources that can be verified:
+
+```bash
+npm run scrape:auto -- https://secretsakumalresort.com/ --skip-images
+```
+
+Destify is optional. Search discovery and protected provider pages consume ScrapingBee credits; Expedia commonly requires the 75-credit stealth tier.
+
 ## Project layout
 
 - `backend/scraper/` - source-data extraction modules
