@@ -1,107 +1,109 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/schemas/hotel.schema.json",
+  "$id": "https://hotel-automation.local/schemas/hotel.schema.json",
   "title": "Hotel automation master record",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "source", "hotel", "rooms", "restaurants", "meetingVenues", "weddingVenues", "images", "blogs", "comparisonHotels"],
+  "required": ["schemaVersion", "collectedAt", "sources", "hotel", "images", "rooms", "restaurants", "eventVenues", "faqs", "articles", "comparisonHotels", "wordpress", "reviewFlags"],
   "properties": {
-    "schemaVersion": { "const": "1.0.0" },
-    "source": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["officialUrl"],
-      "properties": {
-        "officialUrl": { "type": "string", "format": "uri" },
-        "expediaUrl": { "type": ["string", "null"], "format": "uri" },
-        "destifyUrl": { "type": ["string", "null"], "format": "uri" },
-        "collectedAt": { "type": ["string", "null"], "format": "date-time" }
-      }
-    },
+    "schemaVersion": { "const": "1.1.0" },
+    "collectedAt": { "type": "string" },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
     "hotel": { "$ref": "#/$defs/hotel" },
-    "rooms": { "type": "array", "items": { "$ref": "#/$defs/accommodation" } },
-    "restaurants": { "type": "array", "items": { "$ref": "#/$defs/restaurant" } },
-    "meetingVenues": { "type": "array", "items": { "$ref": "#/$defs/venue" } },
-    "weddingVenues": { "type": "array", "items": { "$ref": "#/$defs/venue" } },
     "images": { "type": "array", "items": { "$ref": "#/$defs/image" } },
-    "blogs": { "type": "array", "items": { "$ref": "#/$defs/contentItem" } },
-    "comparisonHotels": { "type": "array", "items": { "$ref": "#/$defs/contentItem" } }
+    "rooms": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/room" } },
+    "restaurants": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/restaurant" } },
+    "eventVenues": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/venue" } },
+    "faqs": { "type": "array", "items": { "$ref": "#/$defs/faq" } },
+    "articles": { "type": "array", "items": { "$ref": "#/$defs/contentItem" } },
+    "comparisonHotels": { "type": "array", "items": { "$ref": "#/$defs/comparison" } },
+    "wordpress": { "$ref": "#/$defs/wordpressSite" },
+    "reviewFlags": { "type": "array", "items": { "$ref": "#/$defs/reviewFlag" } }
   },
   "$defs": {
-    "image": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["sourceUrl", "category"],
+    "nullableString": { "type": ["string", "null"] },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["url", "type", "retrievedAt", "verified"],
       "properties": {
-        "sourceUrl": { "type": "string", "format": "uri" },
+        "url": { "type": "string", "pattern": "^https://" },
+        "type": { "enum": ["official", "wordpress", "generated-site", "manual", "third-party"] },
+        "retrievedAt": { "type": "string" },
+        "verified": { "type": "boolean" }
+      }
+    },
+    "wpRef": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "type", "slug"],
+      "properties": {
+        "id": { "type": ["integer", "null"], "minimum": 1 },
+        "type": { "type": "string", "minLength": 1 },
+        "slug": { "type": "string", "minLength": 1 }
+      }
+    },
+    "image": {
+      "type": "object", "additionalProperties": false,
+      "required": ["url", "category", "alt", "wordpressMediaId"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://" },
         "category": { "enum": ["hero", "resort", "room", "restaurant", "meeting", "wedding", "spa", "nearby", "comparison"] },
-        "alt": { "type": ["string", "null"] },
-        "localPath": { "type": ["string", "null"] },
+        "alt": { "$ref": "#/$defs/nullableString" },
         "wordpressMediaId": { "type": ["integer", "null"], "minimum": 1 }
       }
     },
     "hotel": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["name", "address", "city", "country"],
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "brand", "address", "city", "region", "country", "postalCode", "phone", "email", "adultsOnly", "allInclusive", "checkIn", "checkOut", "latitude", "longitude", "description", "inclusions", "nearby"],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "brand": { "type": ["string", "null"] },
-        "address": { "type": "string", "minLength": 1 },
-        "city": { "type": "string", "minLength": 1 },
-        "country": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 }, "brand": { "$ref": "#/$defs/nullableString" },
+        "address": { "type": "string" }, "city": { "type": "string" }, "region": { "type": "string" },
+        "country": { "type": "string" }, "postalCode": { "$ref": "#/$defs/nullableString" },
+        "phone": { "$ref": "#/$defs/nullableString" }, "email": { "$ref": "#/$defs/nullableString" },
+        "adultsOnly": { "type": "boolean" }, "allInclusive": { "type": "boolean" },
+        "checkIn": { "$ref": "#/$defs/nullableString" }, "checkOut": { "$ref": "#/$defs/nullableString" },
         "latitude": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
         "longitude": { "type": ["number", "null"], "minimum": -180, "maximum": 180 },
-        "description": { "type": ["string", "null"] },
-        "heroImage": { "anyOf": [{ "$ref": "#/$defs/image" }, { "type": "null" }] }
+        "description": { "type": "string" }, "inclusions": { "type": "array", "items": { "type": "string" } },
+        "nearby": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "travelTime", "mode"], "properties": { "name": { "type": "string" }, "travelTime": { "type": "string" }, "mode": { "enum": ["walk", "drive"] } } } }
       }
     },
-    "accommodation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["name", "images"],
+    "room": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "sizeSqFt", "view", "maxGuests", "beds", "bathrooms", "preferredClub", "swimOut", "description", "included", "faqs", "images", "sourceUrl", "wordpress"],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "sizeSqFt": { "type": ["number", "null"], "minimum": 0 },
-        "maxGuests": { "type": ["integer", "null"], "minimum": 1 },
-        "view": { "type": ["string", "null"] },
-        "beds": { "type": "array", "items": { "type": "string" } },
-        "description": { "type": ["string", "null"] },
-        "images": { "type": "array", "items": { "$ref": "#/$defs/image" } }
+        "name": { "type": "string" }, "sizeSqFt": { "type": ["integer", "null"], "minimum": 0 },
+        "view": { "$ref": "#/$defs/nullableString" }, "maxGuests": { "type": ["integer", "null"], "minimum": 1 },
+        "beds": { "type": "array", "items": { "type": "string" } }, "bathrooms": { "type": ["integer", "null"], "minimum": 1 },
+        "preferredClub": { "type": "boolean" }, "swimOut": { "type": "boolean" },
+        "description": { "type": "string" }, "included": { "type": "array", "items": { "type": "string" } },
+        "faqs": { "type": "array", "items": { "$ref": "#/$defs/faq" } }, "images": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/image" } },
+        "sourceUrl": { "type": "string", "pattern": "^https://" }, "wordpress": { "$ref": "#/$defs/wpRef" }
       }
     },
     "restaurant": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["name", "images"],
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "venueType", "serves", "hours", "description", "images", "sourceUrl", "wordpress"],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "cuisine": { "type": ["string", "null"] },
-        "hours": { "type": ["string", "null"] },
-        "description": { "type": ["string", "null"] },
-        "images": { "type": "array", "items": { "$ref": "#/$defs/image" } }
+        "name": { "type": "string" }, "venueType": { "type": "string" }, "serves": { "$ref": "#/$defs/nullableString" },
+        "hours": { "$ref": "#/$defs/nullableString" }, "description": { "type": "string" },
+        "images": { "type": "array", "items": { "$ref": "#/$defs/image" } }, "sourceUrl": { "type": "string", "pattern": "^https://" },
+        "wordpress": { "$ref": "#/$defs/wpRef" }
       }
     },
     "venue": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["name", "images"],
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "capacity", "description", "uses", "images", "sourceUrls", "wordpress"],
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
-        "capacity": { "type": ["integer", "null"], "minimum": 1 },
-        "description": { "type": ["string", "null"] },
-        "images": { "type": "array", "items": { "$ref": "#/$defs/image" } }
+        "name": { "type": "string" }, "capacity": { "type": ["integer", "null"], "minimum": 1 },
+        "description": { "$ref": "#/$defs/nullableString" }, "uses": { "type": "array", "items": { "enum": ["meeting", "wedding"] } },
+        "images": { "type": "array", "items": { "$ref": "#/$defs/image" } }, "sourceUrls": { "type": "array", "items": { "type": "string", "pattern": "^https://" } },
+        "wordpress": { "type": "object", "additionalProperties": false, "required": ["meetingId", "weddingId", "slug"], "properties": { "meetingId": { "type": ["integer", "null"], "minimum": 1 }, "weddingId": { "type": ["integer", "null"], "minimum": 1 }, "slug": { "type": "string" } } }
       }
     },
-    "contentItem": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["title"],
-      "properties": {
-        "title": { "type": "string", "minLength": 1 },
-        "slug": { "type": ["string", "null"] },
-        "content": { "type": ["string", "null"] }
-      }
-    }
+    "faq": { "type": "object", "additionalProperties": false, "required": ["question", "answer"], "properties": { "question": { "type": "string" }, "answer": { "type": "string" } } },
+    "contentItem": { "type": "object", "additionalProperties": false, "required": ["title", "url", "wordpress"], "properties": { "title": { "type": "string" }, "url": { "type": "string", "pattern": "^https://" }, "wordpress": { "$ref": "#/$defs/wpRef" } } },
+    "comparison": { "type": "object", "additionalProperties": false, "required": ["hotelName", "title", "url", "wordpress"], "properties": { "hotelName": { "type": "string" }, "title": { "type": "string" }, "url": { "type": "string", "pattern": "^https://" }, "wordpress": { "$ref": "#/$defs/wpRef" } } },
+    "wordpressSite": { "type": "object", "additionalProperties": false, "required": ["baseUrl", "homePageId", "pageTemplate", "pods", "elementorTemplates"], "properties": { "baseUrl": { "type": "string" }, "homePageId": { "type": "integer" }, "pageTemplate": { "type": "string" }, "pods": { "type": "object" }, "elementorTemplates": { "type": "object" } } },
+    "reviewFlag": { "type": "object", "additionalProperties": false, "required": ["severity", "path", "message"], "properties": { "severity": { "enum": ["info", "warning", "error"] }, "path": { "type": "string" }, "message": { "type": "string" } } }
   }
 }

@@ -5,12 +5,12 @@ Node.js foundation for a data-driven hotel website production pipeline using Wor
 ## Current status
 
 - Express API scaffold with health and placeholder operation endpoints
-- Hotel master-record JSON Schema
+- Validated Secrets Akumal master record and JSON Schema
 - WordPress template and private field mapping
 - Example hotel record
 - Automated API tests
 
-Scraping, AI enrichment, media processing, WordPress publishing, and n8n orchestration are intentionally deferred until the manual hotel record and schema are finalized.
+The first Playwright module extracts a hotel name. AI enrichment, production publishing, and n8n orchestration remain intentionally deferred until the modular services are ready.
 
 ## Requirements
 

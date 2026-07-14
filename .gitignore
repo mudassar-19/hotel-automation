@@ -7,6 +7,7 @@ output/*
 !images/.gitkeep
 !output/.gitkeep
 !output/example-hotel.json
+!output/secrets-akumal.json
 playwright-report/
 test-results/
 *.log
