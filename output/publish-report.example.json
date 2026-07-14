@@ -1,0 +1,20 @@
+{
+  "example": true,
+  "startedAt": "2026-07-14T00:00:00.000Z",
+  "completedAt": "2026-07-14T00:00:01.000Z",
+  "source": "output/secrets-akumal.enriched.json",
+  "status": "verified",
+  "preflight": {
+    "user": { "id": 5, "name": "Haroon Rauf" },
+    "routes": {
+      "rooms": { "restBase": "loftocean_room", "available": true },
+      "restaurants": { "restBase": "restaurant_bar", "available": true },
+      "weddings": { "restBase": "wedding_venues", "available": true },
+      "meetings": { "restBase": "meetings_events", "available": true }
+    }
+  },
+  "counts": { "media": 80, "rooms": 13, "restaurants": 16, "weddings": 12, "meetings": 12, "blogs": 6, "comparisons": 18 },
+  "actions": {},
+  "verification": { "pass": true, "posts": [], "media": [] },
+  "errors": []
+}

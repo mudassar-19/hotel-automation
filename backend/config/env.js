@@ -13,10 +13,12 @@ function readConfig(env = process.env) {
     scraperTimeoutMs,
     openai: { apiKey: env.OPENAI_API_KEY || null, model: env.OPENAI_MODEL || null },
     wordpress: {
-      baseUrl: env.WORDPRESS_BASE_URL || null,
-      username: env.WORDPRESS_USERNAME || null,
-      applicationPassword: env.WORDPRESS_APPLICATION_PASSWORD || null,
+      baseUrl: env.WORDPRESS_BASE_URL || env.WP_BASE_URL || null,
+      username: env.WORDPRESS_USERNAME || env.WP_USERNAME || null,
+      applicationPassword: env.WORDPRESS_APPLICATION_PASSWORD || env.WP_APPLICATION_PASSWORD || null,
       allowWrite: env.ALLOW_WRITE === 'true',
+      status: env.WORDPRESS_PUBLISH_STATUS || 'draft',
+      restBases: { rooms: env.WORDPRESS_ROOM_REST_BASE || 'loftocean_room', restaurants: env.WORDPRESS_RESTAURANT_REST_BASE || 'restaurant_bar', weddings: env.WORDPRESS_WEDDING_REST_BASE || 'wedding_venues', meetings: env.WORDPRESS_MEETING_REST_BASE || 'meetings_events' },
     },
     scraper: {
       provider: env.SCRAPER_PROVIDER || 'playwright', apiKey: env.SCRAPER_API_KEY || null,

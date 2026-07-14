@@ -1,0 +1,3 @@
+const { escape, paragraphs } = require('./render');
+async function publishBlogs(client, blogs, options = {}) { const results = []; for (const blog of blogs || []) { const content = `<p>${escape(blog.excerpt)}</p>\n${paragraphs(...blog.sections)}`; const result = await client.upsertPost(options.restBase || 'pages', blog.slug, { title: blog.title, excerpt: blog.excerpt, content, status: options.status }); blog.wordpress = { id: result.post.id, link: result.post.link, slug: result.post.slug, action: result.action }; results.push(blog.wordpress); } return results; }
+module.exports = { publishBlogs };

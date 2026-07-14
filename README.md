@@ -69,6 +69,16 @@ npm run enrich:hotel -- output/hotel.json
 
 The command writes `output/hotel.enriched.json`. Prompts live under `prompts/`, entity collections are generated in small batches, Responses API structured outputs enforce JSON schemas, and the validator rejects missing or mismatched entity content. The default model is `gpt-5.5`. Set `OPENAI_API_KEY` and optionally `OPENAI_MODEL` in the ignored local `.env`.
 
+## Week 4 WordPress publishing
+
+Publishing is API-only and guarded by `ALLOW_WRITE=true`. Keep the default `WORDPRESS_PUBLISH_STATUS=draft` until staging verification is complete.
+
+```bash
+npm run publish:hotel -- output/secrets-akumal.enriched.json
+```
+
+The pipeline validates enrichment, uploads/reuses media, idempotently upserts CPTs and pages by slug, writes audited Pods fields, applies Rank Math metadata, verifies posts/media/links, writes a published JSON copy, and always produces `output/publish-report.json`. It never edits Elementor JSON directly.
+
 For Expedia input, use the individual hotel URL ending in `.Hotel-Information`. `Hotel-Search?selected=...` URLs are search-session links and are rejected because they can resolve to a list of properties rather than a stable hotel identity.
 
 ## Project layout

@@ -11,6 +11,8 @@
     "scrape:multi": "node backend/pipeline/scrape-multi-source.js",
     "scrape:auto": "node backend/pipeline/scrape-auto-source.js",
     "enrich:hotel": "node backend/ai/index.js",
+    "publish:hotel": "node backend/pipeline/publish-hotel.js",
+    "wp:smoke": "node backend/wordpress/smoke-roundtrip.js",
     "test": "node --test"
   },
   "keywords": [],
