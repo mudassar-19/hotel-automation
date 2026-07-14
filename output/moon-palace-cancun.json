@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatedAt": "2026-07-14T13:47:25.749Z",
+  "sourceUrl": "https://www.moonpalacecancun.com/",
+  "hotel": {
+    "name": "Moon Palace Cancun - All-Inclusive",
+    "brand": null,
+    "destination": null,
+    "city": null,
+    "country": null,
+    "address": null,
+    "phone": null,
+    "email": null,
+    "checkIn": null,
+    "checkOut": null,
+    "coordinates": {
+      "latitude": null,
+      "longitude": null
+    },
+    "description": "Book this hotel in Cancun. Enjoy free Wi-Fi, free parking. Additional amenities include breakfast available, onsite golf. 24-hour airport transportation and popular attractions Xoximilco and Playa Coral are nearby.",
+    "amenities": [],
+    "heroImages": []
+  },
+  "rooms": [],
+  "restaurants": [],
+  "weddingVenues": [],
+  "meetingVenues": [],
+  "imageAssets": [
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/ca389db4.jpg?impolicy=resizecrop&rw=1200&ra=fit",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/ca389db4.jpg?impolicy=resizecrop&rw=598&ra=fit",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://mediaim.expedia.com/video/5CE9271FE4B2397E89B94FCEB9271216/67eb86ac-a68b-4558-b434-5712bf23b552-thumbnail.jpg?impolicy=resizecrop&rw=1280",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/a2f72120.jpg?impolicy=resizecrop&rw=297&ra=fit",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/d39e3e0f.jpg?impolicy=resizecrop&rw=297&ra=fit",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/d8922750.jpg?impolicy=resizecrop&rw=297&ra=fit",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/75d6cbe8.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/778ee579.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/3d81693a.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/cc6f82ce.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/7cce698a.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/dfa14d24.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/00dc2325.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/w3753h1880x16y480-b871022d.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/dc1e6567.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/a2f72120.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/ef91a100.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/9d99b975.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/8fb87be2.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/w3640h2800x72y40-2f6c1ae6.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/dc5e6a16.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/48ff4438.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/910c9b3f.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/5ce3d426.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/e0a361aa.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/85c57a25.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/9b4a7631.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/a5dfabdf.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/15c5ec80.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/27b70a9a.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/4c5b2c4c.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/b879be99.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/7b7d2b60.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/w8176h5464x9y0-2c2f6238.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/5452ac54.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/640423fe.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/9d81315b.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/c6bfcce2.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/80f6ed33.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/080ff96d.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
+      "referencedBy": "provider:www.expedia.com"
+    }
+  ],
+  "reviews": [
+    {
+      "rating": 8.4,
+      "reviewCount": 3124,
+      "sourceUrl": "https://www.expedia.com/Cancun-Hotels-Moon-Palace-Cancun-All-Inclusive.h428588.Hotel-Information"
+    }
+  ],
+  "pricing": [
+    {
+      "amount": 406,
+      "currency": "USD",
+      "sourceUrl": "https://www.expedia.com/Cancun-Hotels-Moon-Palace-Cancun-All-Inclusive.h428588.Hotel-Information",
+      "observedAt": "2026-07-14T13:47:20.506Z"
+    }
+  ],
+  "weddingInformation": [],
+  "sources": [
+    {
+      "type": "expedia",
+      "url": "https://www.expedia.com/Cancun-Hotels-Moon-Palace-Cancun-All-Inclusive.h428588.Hotel-Information",
+      "retrievedAt": "2026-07-14T13:47:20.495Z"
+    },
+    {
+      "type": "official",
+      "url": "https://www.moonpalacecancun.com/",
+      "retrievedAt": "2026-07-14T13:47:25.702Z"
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "validatedAt": "2026-07-14T13:47:25.749Z",
+    "warnings": [
+      "No Hotel/Resort JSON-LD entity found; metadata fallback used.",
+      "Address was not found.",
+      "No Hotel/Resort JSON-LD entity found; metadata fallback used.",
+      "Address was not found.",
+      "Hotel field brand was not found.",
+      "Hotel field address was not found.",
+      "Hotel field phone was not found.",
+      "Hotel field email was not found.",
+      "Hotel field checkIn was not found.",
+      "Hotel field checkOut was not found.",
+      "Hotel coordinates were not found.",
+      "No rooms were discovered.",
+      "No restaurants were discovered.",
+      "No weddingVenues were discovered.",
+      "No meetingVenues were discovered."
+    ]
+  }
+}

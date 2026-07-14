@@ -3,6 +3,10 @@ const { fetchRenderedHtml } = require('../services/scrapingbee');
 const { readConfig } = require('../config/env');
 
 async function scrapeProviderContext(url, source, options = {}) {
+  if (source === 'expedia') {
+    const parsed = new URL(url);
+    if (/\.Hotel-Information/i.test(parsed.pathname)) url = `${parsed.origin}${parsed.pathname}`;
+  }
   const config = readConfig();
   if (!config.scraper.apiKey) throw new Error('SCRAPER_API_KEY is required for Expedia and Destify adapters.');
   const modes = source === 'expedia' ? ['premium', 'stealth'] : ['premium'];

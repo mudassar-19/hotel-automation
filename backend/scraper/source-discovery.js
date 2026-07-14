@@ -4,7 +4,12 @@ const { readConfig } = require('../config/env');
 
 const BLOCKED_OFFICIAL_HOSTS = ['expedia.', 'destify.', 'booking.', 'hotels.', 'tripadvisor.', 'travelocity.', 'orbitz.', 'priceline.', 'kayak.', 'facebook.', 'instagram.', 'youtube.', 'wikipedia.'];
 function tokens(value) { return new Set(String(value || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((token) => token.length > 2 && !['hotel', 'resort', 'spa', 'inclusive', 'adults', 'only'].includes(token))); }
-function nameScore(name, text) { const wanted = tokens(name); const found = tokens(text); return wanted.size ? [...wanted].filter((token) => found.has(token)).length / wanted.size : 0; }
+function nameScore(name, text) {
+  const wanted = tokens(name); const found = tokens(text);
+  const compactName = [...wanted].join(''); const compactText = String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (compactName.length >= 8 && compactText.includes(compactName)) return 1;
+  return wanted.size ? [...wanted].filter((token) => found.has(token)).length / wanted.size : 0;
+}
 function decodeUrl(value) {
   try {
     const parsed = new URL(value, 'https://duckduckgo.com');

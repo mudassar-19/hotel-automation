@@ -14,6 +14,7 @@ test('source discovery finds matching provider URLs from one input URL', async (
 
 test('source matching rejects OTA pages as official candidates', () => {
   assert.ok(nameScore('Secrets Akumal Riviera Maya', 'secrets-akumal-riviera-maya') >= 0.75);
+  assert.equal(nameScore('Moon Palace Cancun', 'https://www.moonpalacecancun.com/'), 1);
   assert.equal(allowed('https://www.expedia.com/hotel', 'official'), false);
   assert.equal(allowed('https://www.hyatt.com/resort', 'official'), true);
 });

@@ -19,6 +19,7 @@ output/*
 !output/example-hotel.json
 !output/secrets-akumal.json
 !output/hotel.json
+!output/moon-palace-cancun.json
 !output/hotel-context.json
 !output/week2-*.json
 playwright-report/

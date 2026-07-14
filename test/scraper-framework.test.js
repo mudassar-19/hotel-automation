@@ -48,3 +48,10 @@ test('multi-source merger applies source priority and preserves provider special
   assert.equal(merged.weddingInformation.length, 1);
   validateHotel(merged);
 });
+
+test('low-quality official domain titles do not replace a provider hotel name', () => {
+  const hotel = { name: 'moonpalacecancun.com', brand: null, destination: null, city: null, country: null, address: null, phone: null, email: null, checkIn: null, checkOut: null, coordinates: { latitude: null, longitude: null }, description: null, amenities: [], heroImages: [] };
+  const official = record('official', hotel);
+  const expedia = record('expedia', { ...hotel, name: 'Moon Palace Cancun - All-Inclusive' });
+  assert.equal(mergeSources([official, expedia]).hotel.name, 'Moon Palace Cancun - All-Inclusive');
+});

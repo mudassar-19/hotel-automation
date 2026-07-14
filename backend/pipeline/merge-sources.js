@@ -2,10 +2,15 @@ const { uniqueBy } = require('../utils/extractor');
 
 const PRIORITY = { official: 3, expedia: 2, destify: 1 };
 function present(value) { return value !== null && value !== undefined && value !== '' && (!Array.isArray(value) || value.length); }
+function meaningful(key, value) {
+  if (!present(value)) return false;
+  if (key === 'name' && /^(?:www\.)?[a-z0-9-]+\.[a-z]{2,}(?:\.[a-z]{2,})?$/i.test(value)) return false;
+  return true;
+}
 function mergeHotel(records) {
   const ordered = [...records].sort((a, b) => PRIORITY[b.sources[0].type] - PRIORITY[a.sources[0].type]);
   const result = { ...ordered[0].hotel };
-  for (const record of ordered.reverse()) for (const [key, value] of Object.entries(record.hotel)) if (present(value)) result[key] = value;
+  for (const record of ordered.reverse()) for (const [key, value] of Object.entries(record.hotel)) if (meaningful(key, value)) result[key] = value;
   return result;
 }
 function mergeSources(records) {
