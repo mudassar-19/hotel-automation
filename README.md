@@ -59,6 +59,8 @@ npm run scrape:auto -- https://secretsakumalresort.com/ --skip-images
 
 Destify is optional. Search discovery and protected provider pages consume ScrapingBee credits; Expedia commonly requires the 75-credit stealth tier.
 
+For Expedia input, use the individual hotel URL ending in `.Hotel-Information`. `Hotel-Search?selected=...` URLs are search-session links and are rejected because they can resolve to a list of properties rather than a stable hotel identity.
+
 ## Project layout
 
 - `backend/scraper/` - source-data extraction modules

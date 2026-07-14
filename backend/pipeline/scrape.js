@@ -26,7 +26,7 @@ async function scrape(sourceUrl, options) {
         break;
       } catch (requestError) {
         lastError = requestError;
-        if (![403, 429].includes(requestError.httpStatus) || proxyMode === modes.at(-1)) throw requestError;
+        if (!([403, 429].includes(requestError.httpStatus) || requestError.httpStatus >= 500) || proxyMode === modes.at(-1)) throw requestError;
         logger.warn('ScrapingBee proxy mode failed; escalating', { sourceUrl, proxyMode, httpStatus: requestError.httpStatus });
       }
     }

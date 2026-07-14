@@ -4,6 +4,7 @@ const { detectSource, createScraper } = require('../backend/scraper');
 const { mergeSources } = require('../backend/pipeline/merge-sources');
 const { validateHotel } = require('../backend/validator/hotel-validator');
 const { extractExpedia, extractDestify } = require('../backend/scraper/provider-extractor');
+const { assertExpediaPropertyUrl } = require('../backend/scraper/expedia');
 
 function record(type, hotel, additions = {}) {
   return { schemaVersion: '2.0.0', generatedAt: new Date().toISOString(), sourceUrl: `https://${type}.example/hotel`, hotel,
@@ -17,6 +18,11 @@ test('source detector uses parsed hostnames and rejects lookalike domains', () =
   assert.equal(detectSource('https://destify.com/resorts/example'), 'destify');
   assert.equal(detectSource('https://expedia.com.attacker.example/hotel'), 'official');
   assert.equal(createScraper('https://hotel.example').source, 'official');
+});
+
+test('Expedia search-session URLs are rejected as ambiguous hotel input', () => {
+  assert.throws(() => assertExpediaPropertyUrl('https://www.expedia.com/Hotel-Search?selected=428588', '282 Properties in Cancun'), { code: 'EXPEDIA_PROPERTY_URL_REQUIRED' });
+  assert.doesNotThrow(() => assertExpediaPropertyUrl('https://www.expedia.com/Cancun-Hotels-Example.h123.Hotel-Information', 'Example Hotel'));
 });
 
 test('provider extractors normalize Expedia and Destify specialties', () => {

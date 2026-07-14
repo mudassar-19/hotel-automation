@@ -11,7 +11,7 @@ async function scrapeProviderContext(url, source, options = {}) {
     try {
       rendered = await fetchRenderedHtml(url, { apiKey: config.scraper.apiKey, timeout: Math.max(config.scraperTimeoutMs, 140000), premiumProxy: mode === 'premium', stealthProxy: mode === 'stealth', countryCode: config.scraper.countryCode, waitMs: config.scraper.waitMs });
       break;
-    } catch (error) { lastError = error; if (![403, 429].includes(error.httpStatus) || mode === modes.at(-1)) throw error; }
+    } catch (error) { lastError = error; if (!([403, 429].includes(error.httpStatus) || error.httpStatus >= 500) || mode === modes.at(-1)) throw error; }
   }
   if (!rendered) throw lastError;
   const context = await buildHotelContext(url, { html: rendered.html, httpStatus: rendered.httpStatus, transport: `scrapingbee-${source}` });
