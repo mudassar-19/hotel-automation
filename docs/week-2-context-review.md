@@ -27,3 +27,12 @@ Output: schema-valid, CMS-independent `hotelContext` containing identity, brand,
 | Hyatt Ziva Cancun | Hyatt soft-block detected; rejected with `SCRAPER_BLOCKED` |
 
 The builder no longer treats a Hyatt error page as hotel data. A later transport/provider adapter may retry blocked sources through an authorized rendering provider. Room scraping remains gated pending review of this Day 1 module.
+
+## ScrapingBee fallback
+
+- Direct Playwright remains the first and free transport.
+- `SCRAPER_BLOCKED` triggers ScrapingBee only when `SCRAPER_PROVIDER=scrapingbee` and a local API key exists.
+- The API key was verified with a minimal request.
+- The default rendered Hyatt request returned HTTP 429 and no usable hotel HTML.
+- Premium proxy support is opt-in; stealth proxy and CAPTCHA bypass are not enabled.
+- Provider failures remain explicit and never become hotel records.

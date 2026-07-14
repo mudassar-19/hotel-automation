@@ -8,10 +8,11 @@
     "schemaVersion": { "const": "1.1.0" },
     "source": {
       "type": "object", "additionalProperties": false,
-      "required": ["requestedUrl", "finalUrl", "canonicalUrl", "httpStatus", "retrievedAt"],
+      "required": ["requestedUrl", "finalUrl", "canonicalUrl", "httpStatus", "transport", "retrievedAt"],
       "properties": {
         "requestedUrl": { "type": "string", "pattern": "^https?://" }, "finalUrl": { "type": "string", "pattern": "^https?://" },
         "canonicalUrl": { "type": ["string", "null"], "pattern": "^https?://" }, "httpStatus": { "type": ["integer", "null"], "minimum": 100, "maximum": 599 },
+        "transport": { "enum": ["playwright", "scrapingbee"] },
         "retrievedAt": { "type": "string" }
       }
     },

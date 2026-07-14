@@ -32,6 +32,7 @@ test('context builder extracts normalized CMS-independent hotel data', async () 
     assert.deepEqual(context.hotel.amenities, ['Wi-Fi']);
     assert.equal(context.hotel.heroImages.length, 2);
     assert.equal(context.source.httpStatus, 200);
+    assert.equal(context.source.transport, 'playwright');
     assert.equal(context.diagnostics.warnings.length, 0);
     assert.equal(context.lifecycle.status, 'scraped');
     assert.equal('wordpress' in context, false);

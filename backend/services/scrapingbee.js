@@ -1,0 +1,37 @@
+const ENDPOINT = 'https://app.scrapingbee.com/api/v1/';
+
+async function fetchRenderedHtml(targetUrl, options = {}) {
+  if (!options.apiKey) throw new Error('SCRAPER_API_KEY is required for ScrapingBee fallback.');
+  const query = new URLSearchParams({
+    url: targetUrl,
+    render_js: 'true',
+    wait_browser: 'domcontentloaded',
+    block_resources: 'true',
+    transparent_status_code: 'true',
+  });
+  if (options.premiumProxy) query.set('premium_proxy', 'true');
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), options.timeout || 140_000);
+  try {
+    const response = await fetch(`${ENDPOINT}?${query}`, {
+      headers: { Authorization: `Bearer ${options.apiKey}` },
+      signal: controller.signal,
+    });
+    const html = await response.text();
+    if (!response.ok) {
+      const error = new Error(`ScrapingBee-rendered request returned HTTP ${response.status}.`);
+      error.code = 'SCRAPINGBEE_REQUEST_FAILED';
+      error.httpStatus = response.status;
+      throw error;
+    }
+    return {
+      html,
+      httpStatus: response.status,
+      cost: Number(response.headers.get('spb-cost')) || null,
+    };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+module.exports = { fetchRenderedHtml };

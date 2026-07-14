@@ -85,7 +85,9 @@ async function buildHotelContext(url, options = {}) {
     await page.route('**/*', (route) => ['font', 'media'].includes(route.request().resourceType()) ? route.abort() : route.continue());
   }
   try {
-    const response = await navigateWithRetry(page, requested.href, options);
+    let response = null;
+    if (options.html) await page.setContent(options.html, { waitUntil: 'domcontentloaded', timeout: options.timeout || 30_000 });
+    else response = await navigateWithRetry(page, requested.href, options);
     const raw = await page.evaluate(() => ({
       h1: document.querySelector('h1')?.textContent || null,
       title: document.title || null,
@@ -103,7 +105,7 @@ async function buildHotelContext(url, options = {}) {
     const entity = chooseHotelEntity(nodes);
     const address = typeof entity.address === 'object' ? entity.address : {};
     const geo = entity.geo || {};
-    const finalUrl = page.url();
+    const finalUrl = options.html ? requested.href : page.url();
     const heroImages = [raw.image, ...(Array.isArray(entity.image) ? entity.image : [entity.image])]
       .map((image) => absoluteUrl(image, finalUrl)).filter(Boolean);
     const amenities = (Array.isArray(entity.amenityFeature) ? entity.amenityFeature : [])
@@ -117,7 +119,11 @@ async function buildHotelContext(url, options = {}) {
     const updatedAt = new Date().toISOString();
     return {
       schemaVersion: '1.1.0',
-      source: { requestedUrl: requested.href, finalUrl, canonicalUrl: absoluteUrl(raw.canonical, finalUrl), httpStatus: response?.status() || null, retrievedAt: updatedAt },
+      source: {
+        requestedUrl: requested.href, finalUrl, canonicalUrl: absoluteUrl(raw.canonical, finalUrl),
+        httpStatus: options.httpStatus || response?.status() || null,
+        transport: options.transport || 'playwright', retrievedAt: updatedAt,
+      },
       lifecycle: { status: 'scraped', createdAt, updatedAt, completedAt: null },
       hotel: {
         name,

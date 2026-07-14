@@ -1,3 +1,5 @@
+require('dotenv').config({ quiet: true });
+
 const DEFAULTS = Object.freeze({ port: 3000, nodeEnv: 'development', scraperTimeoutMs: 30_000 });
 
 function readConfig(env = process.env) {
