@@ -47,6 +47,14 @@ function chooseHotelEntity(nodes) {
       .reduce((score, key) => score + Number(Boolean(b[key])) - Number(Boolean(a[key])), 0))[0] || {};
 }
 
+function inferKnownBrand(name) {
+  const normalized = clean(name)?.toLowerCase() || '';
+  for (const brand of ['Secrets', 'Breathless', 'Hyatt Ziva', 'Hyatt Zilara', 'Dreams', 'Zoëtry', 'Sunscape']) {
+    if (normalized.startsWith(brand.toLowerCase())) return brand;
+  }
+  return null;
+}
+
 function assertNotBlocked(raw, response) {
   const visibleIdentity = clean(`${raw.h1 || ''} ${raw.title || ''}`)?.toLowerCase() || '';
   const normalized = visibleIdentity.normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -95,6 +103,16 @@ async function buildHotelContext(url, options = {}) {
       siteName: document.querySelector('meta[property="og:site_name"]')?.content || null,
       image: document.querySelector('meta[property="og:image"]')?.content || null,
       canonical: document.querySelector('link[rel="canonical"]')?.href || null,
+      phone: document.querySelector('a[href^="tel:"]')?.getAttribute('href')?.replace(/^tel:/, '') || null,
+      email: document.querySelector('a[href^="mailto:"]')?.getAttribute('href')?.replace(/^mailto:/, '').split('?')[0] || null,
+      bodyText: document.body?.innerText || '',
+      pageAmenities: (() => {
+        const heading = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].find((node) => /what.?s included/i.test(node.innerText));
+        if (!heading) return [];
+        let root = heading.parentElement;
+        while (root && root !== document.body && root.querySelectorAll('h3').length < 2) root = root.parentElement;
+        return root ? [...root.querySelectorAll('h3')].map((node) => node.innerText) : [];
+      })(),
       jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map((node) => node.textContent),
     }));
     assertNotBlocked(raw, response);
@@ -108,9 +126,14 @@ async function buildHotelContext(url, options = {}) {
     const finalUrl = options.html ? requested.href : page.url();
     const heroImages = [raw.image, ...(Array.isArray(entity.image) ? entity.image : [entity.image])]
       .map((image) => absoluteUrl(image, finalUrl)).filter(Boolean);
-    const amenities = (Array.isArray(entity.amenityFeature) ? entity.amenityFeature : [])
-      .filter((item) => item?.value !== false).map((item) => clean(item?.name || item)).filter(Boolean);
+    const amenities = [
+      ...(Array.isArray(entity.amenityFeature) ? entity.amenityFeature : []).filter((item) => item?.value !== false).map((item) => clean(item?.name || item)),
+      ...raw.pageAmenities.map(clean),
+    ].filter(Boolean);
     const name = clean(entity.name || raw.h1 || raw.siteName || raw.title);
+    const timePattern = '(\\d{1,2}:\\d{2}\\s*[AP]\\.?M\\.?)';
+    const checkIn = raw.bodyText.match(new RegExp(`check[ -]?in\\s*:?\\s*${timePattern}`, 'i'))?.[1] || entity.checkinTime || null;
+    const checkOut = raw.bodyText.match(new RegExp(`check[ -]?out\\s*:?\\s*${timePattern}`, 'i'))?.[1] || entity.checkoutTime || null;
     if (!name) throw new Error('No hotel name could be extracted.');
     const warnings = [];
     if (!hasHotelType(entity['@type'])) warnings.push('No Hotel/Resort JSON-LD entity found; metadata fallback used.');
@@ -127,10 +150,15 @@ async function buildHotelContext(url, options = {}) {
       lifecycle: { status: 'scraped', createdAt, updatedAt, completedAt: null },
       hotel: {
         name,
-        brand: clean(typeof entity.brand === 'string' ? entity.brand : entity.brand?.name || entity.parentOrganization?.name),
+        brand: clean(typeof entity.brand === 'string' ? entity.brand : entity.brand?.name || entity.parentOrganization?.name) || inferKnownBrand(name),
         destination: clean(address.addressLocality),
+        city: clean(address.addressLocality),
         country: normalizeCountry(address.addressCountry),
         address: normalizeAddress(entity.address),
+        phone: clean(entity.telephone || raw.phone),
+        email: clean(entity.email || raw.email),
+        checkIn: clean(checkIn),
+        checkOut: clean(checkOut),
         coordinates: { latitude: numberOrNull(geo.latitude, -90, 90), longitude: numberOrNull(geo.longitude, -180, 180) },
         description: clean(entity.description || raw.description),
         amenities: [...new Set(amenities)],

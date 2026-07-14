@@ -8,7 +8,7 @@ function context() {
     schemaVersion: '1.1.0',
     source: { requestedUrl: 'https://example.com/', finalUrl: 'https://example.com/', canonicalUrl: null, httpStatus: 200, transport: 'playwright', retrievedAt: timestamp },
     lifecycle: { status: 'scraped', createdAt: timestamp, updatedAt: timestamp, completedAt: null },
-    hotel: { name: 'Example Hotel', brand: null, description: null, address: null, destination: null, country: null, coordinates: { latitude: null, longitude: null }, amenities: [], heroImages: [] },
+    hotel: { name: 'Example Hotel', brand: null, description: null, address: null, destination: null, city: null, country: null, phone: null, email: null, checkIn: null, checkOut: null, coordinates: { latitude: null, longitude: null }, amenities: [], heroImages: [] },
     diagnostics: { jsonLdEntities: 0, invalidJsonLdBlocks: 0, warnings: [] },
   };
 }

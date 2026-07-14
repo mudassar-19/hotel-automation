@@ -6,6 +6,7 @@ assets/originals/*
 assets/optimized/*
 assets/wordpress/*
 assets/temp/*
+assets/webp/*
 output/*
 !temp/.gitkeep
 !images/.gitkeep
@@ -13,9 +14,11 @@ output/*
 !assets/optimized/.gitkeep
 !assets/wordpress/.gitkeep
 !assets/temp/.gitkeep
+!assets/webp/.gitkeep
 !output/.gitkeep
 !output/example-hotel.json
 !output/secrets-akumal.json
+!output/hotel.json
 playwright-report/
 test-results/
 *.log

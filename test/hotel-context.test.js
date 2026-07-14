@@ -15,7 +15,7 @@ test('context builder extracts normalized CMS-independent hotel data', async () 
       geo: { '@type': 'GeoCoordinates', latitude: 20.1, longitude: -87.4 },
       amenityFeature: [{ '@type': 'LocationFeatureSpecification', name: 'Wi-Fi', value: true }],
       image: ['https://example.com/hero.webp', 'https://example.com/pool.webp'],
-    })}</script></head><body><h1>Fallback Hotel</h1></body></html>`;
+    })}</script></head><body><a href="tel:+529841234567">Call</a><a href="mailto:hotel@example.com">Email</a><h1>Fallback Hotel</h1><p>Check-in: 3:00 PM</p><p>Check-out: 12:00 PM</p></body></html>`;
   const server = http.createServer((_request, response) => {
     response.setHeader('content-type', 'text/html');
     response.end(fixture);
@@ -28,6 +28,8 @@ test('context builder extracts normalized CMS-independent hotel data', async () 
     assert.equal(context.hotel.brand, 'Example Brand');
     assert.equal(context.hotel.destination, 'Akumal');
     assert.equal(context.hotel.country, 'MX');
+    assert.equal(context.hotel.phone, '+529841234567');
+    assert.equal(context.hotel.email, 'hotel@example.com');
     assert.equal(context.hotel.coordinates.latitude, 20.1);
     assert.deepEqual(context.hotel.amenities, ['Wi-Fi']);
     assert.equal(context.hotel.heroImages.length, 2);

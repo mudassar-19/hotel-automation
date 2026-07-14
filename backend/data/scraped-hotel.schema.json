@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hotel-automation.local/schemas/scraped-hotel.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "generatedAt", "sourceUrl", "hotel", "rooms", "restaurants", "weddingVenues", "meetingVenues", "imageAssets", "validation"],
+  "properties": {
+    "schemaVersion": { "const": "2.0.0" },
+    "generatedAt": { "type": "string" }, "sourceUrl": { "type": "string", "pattern": "^https?://" },
+    "hotel": { "type": "object", "required": ["name", "brand", "destination", "city", "country", "address", "phone", "email", "checkIn", "checkOut", "coordinates", "description", "amenities", "heroImages"] },
+    "rooms": { "type": "array", "items": { "$ref": "#/$defs/room" } },
+    "restaurants": { "type": "array", "items": { "$ref": "#/$defs/restaurant" } },
+    "weddingVenues": { "type": "array", "items": { "$ref": "#/$defs/venue" } },
+    "meetingVenues": { "type": "array", "items": { "$ref": "#/$defs/meetingVenue" } },
+    "imageAssets": { "type": "array", "items": { "type": "object", "required": ["url", "referencedBy"] } },
+    "validation": { "type": "object", "additionalProperties": false, "required": ["valid", "validatedAt", "warnings"], "properties": { "valid": { "const": true }, "validatedAt": { "type": "string" }, "warnings": { "type": "array", "items": { "type": "string" } } } }
+  },
+  "$defs": {
+    "baseEntity": { "type": "object", "required": ["name", "slug", "description", "images", "sourceUrl"], "properties": { "name": { "type": "string", "minLength": 1 }, "slug": { "type": "string", "minLength": 1 }, "description": { "type": ["string", "null"] }, "images": { "type": "array", "items": { "type": "string", "pattern": "^https?://" } }, "sourceUrl": { "type": "string", "pattern": "^https?://" } } },
+    "room": { "allOf": [{ "$ref": "#/$defs/baseEntity" }, { "type": "object", "required": ["guests", "beds", "sizeSqFt", "view", "amenities"], "properties": { "guests": { "type": ["integer", "null"] }, "beds": { "type": "array", "items": { "type": "string" } }, "sizeSqFt": { "type": ["number", "null"] }, "view": { "type": ["string", "null"] }, "amenities": { "type": "array", "items": { "type": "string" } } } }] },
+    "restaurant": { "allOf": [{ "$ref": "#/$defs/baseEntity" }, { "type": "object", "required": ["cuisine", "dressCode", "reservationRequired", "hours", "serves"], "properties": { "cuisine": { "type": ["string", "null"] }, "dressCode": { "type": ["string", "null"] }, "reservationRequired": { "type": ["boolean", "null"] }, "hours": { "type": ["string", "null"] }, "serves": { "type": ["string", "null"] } } }] },
+    "venue": { "allOf": [{ "$ref": "#/$defs/baseEntity" }, { "type": "object", "required": ["capacity", "setting"], "properties": { "capacity": { "type": ["integer", "null"] }, "setting": { "type": ["string", "null"] } } }] },
+    "meetingVenue": { "allOf": [{ "$ref": "#/$defs/venue" }, { "type": "object", "required": ["layout"], "properties": { "layout": { "type": ["string", "null"] } } }] }
+  }
+}

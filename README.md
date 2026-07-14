@@ -1,18 +1,17 @@
 # Hotel Automation
 
-Node.js foundation for a data-driven hotel website production pipeline using WordPress, Elementor, Pods, Playwright, and eventually n8n orchestration.
+Node.js data-extraction engine for producing validated hotel records from official hotel websites.
 
 ## Current status
 
-- Express API scaffold with health and placeholder operation endpoints
-- Validated Secrets Akumal master record and JSON Schema
-- WordPress template and private field mapping
-- CMS-independent Hotel Context Builder
-- Pipeline orchestration, lifecycle manifests, validation, config, and structured logging
-- Example hotel record
-- Automated API tests
+- Express API scaffold and automated tests
+- Reusable Playwright browser service with ScrapingBee blocked-page fallback
+- Hotel, room, restaurant, wedding venue, and meeting venue scrapers
+- Image discovery, download, resize, and WebP optimization
+- End-to-end scraping CLI and JSON Schema validation
+- Pipeline lifecycle manifests, config, and structured logging
 
-The Playwright context stage extracts core hotel facts into a validated CMS-independent contract. Entity scraping, AI enrichment, production publishing, and n8n orchestration remain intentionally deferred.
+The Week 2 engine extracts source data only. AI enrichment, WordPress publishing, and n8n orchestration remain intentionally deferred.
 
 ## Requirements
 
@@ -28,22 +27,32 @@ npm test
 npm run dev
 ```
 
-The API starts at `http://localhost:3000` by default. Check it with `GET /health`.
+Generate a complete record without downloading images:
+
+```bash
+npm run scrape:hotel -- https://secretsakumalresort.com --skip-images
+```
+
+Generate the record and process all discovered images:
+
+```bash
+npm run scrape:hotel -- https://secretsakumalresort.com
+```
+
+The command writes `output/hotel.json`. See `docs/week-2-extraction-review.md` for the verified inventory and known source-data gaps.
 
 ## Project layout
 
-- `backend/` — API and future business modules
-- `backend/pipeline/` — stage orchestration and validation boundaries
-- `backend/config/` — environment-derived configuration
-- `backend/data/hotel.schema.json` — central data contract
-- `assets/` — original, optimized, WordPress, and temporary asset stages
-- `docs/` — WordPress/template analysis
-- `output/` — local hotel records (ignored except examples)
-- `images/` and `temp/` — ignored runtime data
-- `n8n/` — future orchestration workflow
-- `prompts/` — future AI prompt templates
-- `test/` — automated tests
+- `backend/scraper/` - source-data extraction modules
+- `backend/media/` - image discovery, download, and optimization
+- `backend/pipeline/` - end-to-end CLI and orchestration
+- `backend/validator/` - generated-record validation
+- `backend/data/` - JSON Schemas
+- `assets/` - ignored downloaded and optimized media
+- `docs/` - architecture and template analysis
+- `output/` - generated and example hotel records
+- `test/` - automated tests
 
 ## Security
 
-Never commit `.env`, WordPress application passwords, API keys, downloaded source media, or generated hotel output. Use `.env.example` for variable names only.
+Never commit `.env`, WordPress application passwords, API keys, or downloaded source media. Use `.env.example` for variable names only. `output/hotel.json` is intentionally tracked as the Week 2 deliverable and must not contain credentials.
