@@ -5,6 +5,7 @@ const { mergeSources } = require('../backend/pipeline/merge-sources');
 const { validateHotel } = require('../backend/validator/hotel-validator');
 const { extractExpedia, extractDestify } = require('../backend/scraper/provider-extractor');
 const { assertExpediaPropertyUrl } = require('../backend/scraper/expedia');
+const { discoverCategoryUrls, isEntityName } = require('../backend/scraper/official/generic');
 
 function record(type, hotel, additions = {}) {
   return { schemaVersion: '2.0.0', generatedAt: new Date().toISOString(), sourceUrl: `https://${type}.example/hotel`, hotel,
@@ -18,6 +19,22 @@ test('source detector uses parsed hostnames and rejects lookalike domains', () =
   assert.equal(detectSource('https://destify.com/resorts/example'), 'destify');
   assert.equal(detectSource('https://expedia.com.attacker.example/hotel'), 'official');
   assert.equal(createScraper('https://hotel.example').source, 'official');
+});
+
+test('generic entity classifier removes promotional cards', () => {
+  assert.equal(isEntityName('rooms', 'Browse Other Accommodations'), false);
+  assert.equal(isEntityName('restaurants', 'Gondola'), true);
+  assert.equal(isEntityName('weddingVenues', 'Luxe Package'), false);
+  assert.equal(isEntityName('weddingVenues', 'Lake Terrace'), true);
+});
+
+test('generic official crawler classifies room, dining, wedding, and meeting links', () => {
+  const html = '<a href="/accommodations/suites">Rooms</a><a href="/dining/restaurants">Dining</a><a href="/weddings">Weddings</a><a href="/groups/meetings-events">Events</a>';
+  const found = discoverCategoryUrls(html, 'https://hotel.example/');
+  assert.match(found.rooms[0], /accommodations/);
+  assert.match(found.restaurants[0], /dining/);
+  assert.match(found.weddingVenues[0], /weddings/);
+  assert.match(found.meetingVenues[0], /meetings-events/);
 });
 
 test('Expedia search-session URLs are rejected as ambiguous hotel input', () => {

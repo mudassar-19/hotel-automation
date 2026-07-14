@@ -5,6 +5,11 @@ function present(value) { return value !== null && value !== undefined && value 
 function meaningful(key, value) {
   if (!present(value)) return false;
   if (key === 'name' && /^(?:www\.)?[a-z0-9-]+\.[a-z]{2,}(?:\.[a-z]{2,})?$/i.test(value)) return false;
+  if (key === 'name') {
+    const words = value.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+    const generic = new Set(['all', 'inclusive', 'family', 'resort', 'hotel', 'spa', 'adults', 'only', 'experience', 'luxury']);
+    if (words.length && words.filter((word) => generic.has(word)).length / words.length >= 0.6) return false;
+  }
   return true;
 }
 function mergeHotel(records) {
@@ -24,6 +29,7 @@ function mergeSources(records) {
     imageAssets: merge('imageAssets', (item) => item.url), reviews: merge('reviews', (item) => `${item.sourceUrl}|${item.author}|${item.date}|${item.text}`),
     pricing: merge('pricing', (item) => `${item.sourceUrl}|${item.roomName}|${item.date}|${item.amount}`),
     weddingInformation: merge('weddingInformation', (item) => item.slug || item.name || item.title),
+    events: merge('events', (item) => item.slug || item.name || item.title),
     sources: records.flatMap((record) => record.sources),
     validation: { valid: true, validatedAt: new Date().toISOString(), warnings: records.flatMap((record) => record.validation.warnings || []) },
   };

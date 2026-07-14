@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "generatedAt": "2026-07-14T13:47:25.749Z",
+  "generatedAt": "2026-07-14T13:58:18.887Z",
   "sourceUrl": "https://www.moonpalacecancun.com/",
   "hotel": {
     "name": "Moon Palace Cancun - All-Inclusive",
@@ -21,9 +21,274 @@
     "amenities": [],
     "heroImages": []
   },
-  "rooms": [],
-  "restaurants": [],
-  "weddingVenues": [],
+  "rooms": [
+    {
+      "name": "Superior Deluxe Garden View",
+      "description": "Superior Deluxe Garden View Garden view | 1 king-size or 2 double beds | Max: 5 People a rollaway bed will be provided for the 5th guest (child). Wake up in the heart of nature in this suite that overlooks our tranquil gardens, complete with extraordinary amenities. View More Book Now",
+      "images": [
+        "https://media.moonpalacecancun.com/deluxe_garden_view_suite_moon_palace_cancun_a419e6c152_fb02265a2f.webp",
+        "https://media.moonpalacecancun.com/bath_view_superior_deluxe_garden_view_moon_palace_cancun_eaeac96e36_5cebd270ee.webp",
+        "https://media.moonpalacecancun.com/mobile_superior_deluxe_garden_view_moon_palace_cancun_364fc186f4.webp"
+      ],
+      "slug": "superior-deluxe-garden-view",
+      "sourceUrl": "https://www.moonpalacecancun.com/accommodations",
+      "guests": null,
+      "beds": [],
+      "sizeSqFt": null,
+      "view": null,
+      "amenities": []
+    },
+    {
+      "name": "Superior Deluxe Ocean View",
+      "description": "Superior Deluxe Ocean View Ocean view| 1 king-size or 2 double beds | Max: 5 People a rollaway bed will be provided for the 5th guest (child). Open the door to this spacious suite ideal for families or couples alike with spectacular views of the Caribbean Sea. View More Book Now",
+      "images": [
+        "https://media.moonpalacecancun.com/jacuzzi_moon_palace_cancun_51f5c862d0_38d6c10f09.webp",
+        "https://media.moonpalacecancun.com/deluxe_garden_view_render_moon_palace_cancun_d9c7ae8b87_a57c3ea773.webp",
+        "https://media.moonpalacecancun.com/jacuzzi_room_view_moon_palace_cancun_6c8c665bfd_f7ddd20341.webp",
+        "https://media.moonpalacecancun.com/room_ocean_view_moon_palace_cancun_b8fef6d39f_3b73b752c7.webp",
+        "https://media.moonpalacecancun.com/bathroom_superior_deluxe_garden_view_moon_palace_cancun_f953ee7f88_043f7ed088.webp",
+        "https://media.moonpalacecancun.com/mobile_superior_deluxe_ocean_view_moon_palace_cancun_e0c4f19dba.webp"
+      ],
+      "slug": "superior-deluxe-ocean-view",
+      "sourceUrl": "https://www.moonpalacecancun.com/accommodations",
+      "guests": null,
+      "beds": [],
+      "sizeSqFt": null,
+      "view": null,
+      "amenities": []
+    },
+    {
+      "name": "Superior Honeymoon Suite",
+      "description": "Superior Honeymoon Suite Ocean view| 1 king-size bed| Max: 2 People Treat that special someone to the utmost luxury, a breathtaking view of the Caribbean Sea, a selection of additional amenities including private check-in, and an exclusive beach area. View More Book Now",
+      "images": [
+        "https://media.moonpalacecancun.com/concierge_moon_palace_cancun_25a27c04b9_c7376737f7.webp",
+        "https://media.moonpalacecancun.com/honeymoon_suite_render_moon_palace_cancun_34a61c904c_5bf1bf6e5b.webp",
+        "https://media.moonpalacecancun.com/premier_honeymoon_suite_moon_palace_cancun_f7fbf4bd3d_8563fc8227.webp",
+        "https://media.moonpalacecancun.com/service_concierge_moon_palace_cancun_926e212072_accafdeae9.webp",
+        "https://media.moonpalacecancun.com/bath_superior_honeymoon_suite_moon_palace_cancun_f95897e4c9_b9d5490e4c.webp",
+        "https://media.moonpalacecancun.com/bedroom_honeymoon_suite_moon_palace_cancun_90edde63ae.webp"
+      ],
+      "slug": "superior-honeymoon-suite",
+      "sourceUrl": "https://www.moonpalacecancun.com/accommodations",
+      "guests": null,
+      "beds": [],
+      "sizeSqFt": null,
+      "view": null,
+      "amenities": []
+    },
+    {
+      "name": "Swim Up Suite",
+      "description": "Swim Up Suite Direct pool access| 1 king-size or 2 double beds | Max: 5 People a rollaway bed will be provided for the 5th guest (child). Step inside this stately oasis that boasts a private balcony with direct access to your very own private pool, plus many more lavish amenities in store. View More Book Now",
+      "images": [
+        "https://media.moonpalacecancun.com/luxury_swim_up_suite_moon_palace_cancun_3b6e304124_b38b07ef45.webp",
+        "https://media.moonpalacecancun.com/swim_up_suite_render_moon_palace_cancun_877bb5a832_765a48fa06.webp",
+        "https://media.moonpalacecancun.com/swim_up_suite_deck_moon_palace_cancun_e787d396ee_845e718110.webp",
+        "https://media.moonpalacecancun.com/mobile_jacuzzi_room_swim_up_suite_moon_palace_cancun_08a1119cad.webp"
+      ],
+      "slug": "swim-up-suite",
+      "sourceUrl": "https://www.moonpalacecancun.com/accommodations",
+      "guests": null,
+      "beds": [],
+      "sizeSqFt": null,
+      "view": null,
+      "amenities": []
+    },
+    {
+      "name": "Superior Governor Suite",
+      "description": "Superior Governor Suite Ocean view| 1 king-size bed| Max: 5 People a rollaway bed will be provided for the 5th guest (child). Prepare for a memorable stay in the spacious suite, accompanied by elegant attention to detail and a stunning Sea view. View More Book Now",
+      "images": [
+        "https://media.moonpalacecancun.com/exclusive_governor_suite_oceanfront_moon_palace_cancun_e2b9dc5352_a6eb802876.webp",
+        "https://media.moonpalacecancun.com/governor_suite_render_moon_palace_cancun_25c481827d_0a5ccde586.webp",
+        "https://media.moonpalacecancun.com/exclusive_retreat_governor_oceanfront_suite_moon_palace_cancun_408b6a59d7_7e08501008.webp",
+        "https://media.moonpalacecancun.com/governor_oceanfront_suite_luxury_room_moon_palace_cancun_19cdeab4ea_e33a05f4e5.webp",
+        "https://media.moonpalacecancun.com/relaxing_governor_oceanfront_suite_moon_palace_cancun_81c8e6b067_9717fa63de.webp",
+        "https://media.moonpalacecancun.com/luxury_interior_governor_suite_oceanfront_moon_palace_cancun_07182e834a_0078028d09.webp",
+        "https://media.moonpalacecancun.com/deluxe_bathroom_governor_suite_oceanfront_moon_palace_cancun_5d6929e9c2_eee688643e.webp",
+        "https://media.moonpalacecancun.com/luxury_bathroom_governor_suite_oceanfront_moon_palace_cancun_9626e5e21b_8f182cbbc0.webp",
+        "https://media.moonpalacecancun.com/governor_suite_living_room_moon_palace_cancun_9ca9197caf.webp"
+      ],
+      "slug": "superior-governor-suite",
+      "sourceUrl": "https://www.moonpalacecancun.com/accommodations",
+      "guests": null,
+      "beds": [],
+      "sizeSqFt": null,
+      "view": null,
+      "amenities": []
+    },
+    {
+      "name": "Superior Family Deluxe",
+      "description": "Superior Family Deluxe Garden view | 1 king-size and 2 double beds| Max: 7 People a rollaway bed will be provided for the 7th guest (child). Treat the whole family in this lush suite with two connecting rooms: one with a king-size bed and the other offering two double beds plus an array of exciting amenities. View More Book Now",
+      "images": [
+        "https://media.moonpalacecancun.com/family_deluxe_room_bedroom_moon_palace_cancun_b4d544185a_3663144a5e.webp",
+        "https://media.moonpalacecancun.com/family_deluxe_room_render_moon_palace_cancun_57ffce3401_f325f6322a.webp",
+        "https://media.moonpalacecancun.com/mobile_double_beds_family_deluxe_room_moon_palace_cancun_170b11a588.webp"
+      ],
+      "slug": "superior-family-deluxe",
+      "sourceUrl": "https://www.moonpalacecancun.com/accommodations",
+      "guests": null,
+      "beds": [],
+      "sizeSqFt": null,
+      "view": null,
+      "amenities": []
+    },
+    {
+      "name": "Superior Two Bedroom Presidential Suite",
+      "description": "Superior Two Bedroom Presidential Suite Ocean view| 1 king-size and 2 double beds| Max: 7 People a rollaway bed will be provided for the 7th guest (child). Relish a presidential lifestyle in this lavish suite with spectacular ocean views and two whirlpool tubs that adorns your private balcony — perfect for soaking up the sun or stars while sipping on upgraded premium cocktails. View More Book Now",
+      "images": [
+        "https://media.moonpalacecancun.com/living_room_view_presidential_suite_moon_palace_cancun_e1cb393cf0_c335b389a4.webp",
+        "https://media.moonpalacecancun.com/presidential_suite_render_moon_palace_cancun_efe46b1fba_cd435bb2e3.webp",
+        "https://media.moonpalacecancun.com/bedroom_presidential_suite_moon_palace_cancun_353bba62d0_2ae0446de4.webp",
+        "https://media.moonpalacecancun.com/bathroom_presidential_suite_moon_palace_cancun_0330e9592c_35dd704e83.webp",
+        "https://media.moonpalacecancun.com/mobile_dining_room_view_presidential_suite_moon_palace_cancun_998adc906e.webp"
+      ],
+      "slug": "superior-two-bedroom-presidential-suite",
+      "sourceUrl": "https://www.moonpalacecancun.com/accommodations",
+      "guests": null,
+      "beds": [],
+      "sizeSqFt": null,
+      "view": null,
+      "amenities": []
+    },
+    {
+      "name": "Superior Junior Suite Golf Course View with Golf Cart Included",
+      "description": "Superior Junior Suite Golf Course View with Golf Cart Included Room located by the golf course| 1 king-size bed| Max: 2 People* This luxurious suite is the perfect option for golfers who will appreciate incredible views of our 27-hole Jack Nicklaus Signature golf course with exclusive amenities that includes your very own private golf cart. View More Book Now",
+      "images": [
+        "https://media.moonpalacecancun.com/luxury_junior_suite_golf_moon_palace_cancun_9c952fb3ba_99b69887d1.webp",
+        "https://media.moonpalacecancun.com/junior_suite_golf_course_moon_palace_cancun_6ea6522704_9f6ff19e81.webp",
+        "https://media.moonpalacecancun.com/family_deluxe_room_bathroom_moon_palace_cancun_bd645dc93a_9615280b1f.webp"
+      ],
+      "slug": "superior-junior-suite-golf-course-view-with-golf-cart-included",
+      "sourceUrl": "https://www.moonpalacecancun.com/accommodations",
+      "guests": null,
+      "beds": [],
+      "sizeSqFt": null,
+      "view": null,
+      "amenities": []
+    },
+    {
+      "name": "Superior Two Bedroom Suite Golf Course View",
+      "description": "Superior Two Bedroom Suite Golf Course View Room located by the golf course| 1 king-size and 2 double beds| Max: 7 People a rollaway bed will be provided for the 7th guest (child). A true golfer’s retreat. Escape to paradise with breathtaking views of our 27-hole Jack Nicklaus golf course. From your golf cart to luxurious amenities, you’ll never want to leave. View More Book Now",
+      "images": [
+        "https://media.moonpalacecancun.com/two_bedrooms_suite_golf_course_moon_palace_cancun_e73c220429_18b120a1a1_04ac47f98a.webp",
+        "https://media.moonpalacecancun.com/mpc_2_bedroom_suite_golf_room_list_7a266ebb82.webp",
+        "https://media.moonpalacecancun.com/bed_two_bedrooms_suite_golf_course_moon_palace_nizuc_8fc67807ef_630046a591_d2ea5109ea.webp",
+        "https://media.moonpalacecancun.com/beds_two_bedrooms_suite_golf_course_moon_palace_nizuc_1f32a9f26a_6add2d634c_7b2458342c.webp",
+        "https://media.moonpalacecancun.com/terrace_two_bedrooms_suite_golf_course_moon_palace_nizuc_5f9a6c3d19_412d932ece_eb3f55ce9c.webp",
+        "https://media.moonpalacecancun.com/bath_two_bedrooms_suite_golf_course_moon_palace_nizuc_98df612160_240b64b816_388e8c963e.webp",
+        "https://media.moonpalacecancun.com/bathroom_two_bedrooms_suite_golf_course_moon_palace_nizuc_67044b9bce_0de0594a93_da51f1d017.webp"
+      ],
+      "slug": "superior-two-bedroom-suite-golf-course-view",
+      "sourceUrl": "https://www.moonpalacecancun.com/accommodations",
+      "guests": null,
+      "beds": [],
+      "sizeSqFt": null,
+      "view": null,
+      "amenities": []
+    }
+  ],
+  "restaurants": [
+    {
+      "name": "Gondola",
+      "description": "Gondola Exquisite Italian dishes crafted with fresh ingredients, traditional techniques, and a touch of love, all served in an elegant fine-dining setting. Location: Moon Palace Cancun",
+      "images": [],
+      "slug": "gondola",
+      "sourceUrl": "https://www.moonpalacecancun.com/restaurants",
+      "cuisine": null,
+      "dressCode": null,
+      "reservationRequired": null,
+      "hours": null,
+      "serves": null
+    },
+    {
+      "name": "Palapa Asadero",
+      "description": "Palapa Asadero Treat yourself to the exquisite flavors of Certified Angus Beef®, grilled to perfection against a scenic backdrop. Location: Moon Palace Cancun",
+      "images": [],
+      "slug": "palapa-asadero",
+      "sourceUrl": "https://www.moonpalacecancun.com/restaurants",
+      "cuisine": null,
+      "dressCode": null,
+      "reservationRequired": null,
+      "hours": null,
+      "serves": null
+    },
+    {
+      "name": "Pier 8",
+      "description": "Pier 8 Enjoy the best of the Caribbean and beyond for lunch and settle in for à la carte seafood and grill options for dinner. Location: Moon Palace Cancun",
+      "images": [],
+      "slug": "pier-8",
+      "sourceUrl": "https://www.moonpalacecancun.com/restaurants",
+      "cuisine": null,
+      "dressCode": null,
+      "reservationRequired": null,
+      "hours": null,
+      "serves": null
+    },
+    {
+      "name": "Trattoria",
+      "description": "Trattoria Our masterful chefs create mouthwatering Italian cuisine with the finest ingredients, offering you a spectacular dining experience. Location: Moon Palace Cancun",
+      "images": [],
+      "slug": "trattoria",
+      "sourceUrl": "https://www.moonpalacecancun.com/restaurants",
+      "cuisine": null,
+      "dressCode": null,
+      "reservationRequired": null,
+      "hours": null,
+      "serves": null
+    },
+    {
+      "name": "Los Caporales",
+      "description": "Los Caporales Indulge in an authentic Mexican dining experience full of color, flavors, and the freshest ingredients. Location: Moon Palace Nizuc - Cancun",
+      "images": [],
+      "slug": "los-caporales",
+      "sourceUrl": "https://www.moonpalacecancun.com/restaurants",
+      "cuisine": null,
+      "dressCode": null,
+      "reservationRequired": null,
+      "hours": null,
+      "serves": null
+    },
+    {
+      "name": "El Manglar",
+      "description": "El Manglar Satisfy all and every breakfast, lunch, and dinner craving with a huge variety of stations in an ever-changing international buffet. Location: Moon Palace Nizuc - Cancun",
+      "images": [],
+      "slug": "el-manglar",
+      "sourceUrl": "https://www.moonpalacecancun.com/restaurants",
+      "cuisine": null,
+      "dressCode": null,
+      "reservationRequired": null,
+      "hours": null,
+      "serves": null
+    }
+  ],
+  "weddingVenues": [
+    {
+      "name": "Lake Terrace",
+      "description": "Lake Terrace Cocktail Reception: Up to 300 guests | Buffet: Up to 180 guests",
+      "images": [],
+      "slug": "lake-terrace",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Meditation Garden",
+      "description": "Meditation Garden Ceremony: Up to 80 guests | Cocktail Reception: Up to 80 guests | Buffet: Up to 30 guests",
+      "images": [],
+      "slug": "meditation-garden",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Ballrooms",
+      "description": "Ballrooms Available for ceremonies, cocktail receptions, and banquets. | Speak to your wedding specialist for more details.",
+      "images": [],
+      "slug": "ballrooms",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    }
+  ],
   "meetingVenues": [],
   "imageAssets": [
     {
@@ -185,6 +450,222 @@
     {
       "url": "https://images.trvl-media.com/lodging/1000000/430000/428600/428588/080ff96d.jpg?impolicy=fcrop&w=1200&h=800&quality=medium",
       "referencedBy": "provider:www.expedia.com"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/deluxe_garden_view_suite_moon_palace_cancun_a419e6c152_fb02265a2f.webp",
+      "referencedBy": "$.rooms[1].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bath_view_superior_deluxe_garden_view_moon_palace_cancun_eaeac96e36_5cebd270ee.webp",
+      "referencedBy": "$.rooms[1].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/mobile_superior_deluxe_garden_view_moon_palace_cancun_364fc186f4.webp",
+      "referencedBy": "$.rooms[1].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/jacuzzi_moon_palace_cancun_51f5c862d0_38d6c10f09.webp",
+      "referencedBy": "$.rooms[2].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/deluxe_garden_view_render_moon_palace_cancun_d9c7ae8b87_a57c3ea773.webp",
+      "referencedBy": "$.rooms[2].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/jacuzzi_room_view_moon_palace_cancun_6c8c665bfd_f7ddd20341.webp",
+      "referencedBy": "$.rooms[2].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/room_ocean_view_moon_palace_cancun_b8fef6d39f_3b73b752c7.webp",
+      "referencedBy": "$.rooms[2].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bathroom_superior_deluxe_garden_view_moon_palace_cancun_f953ee7f88_043f7ed088.webp",
+      "referencedBy": "$.rooms[2].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/mobile_superior_deluxe_ocean_view_moon_palace_cancun_e0c4f19dba.webp",
+      "referencedBy": "$.rooms[2].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/concierge_moon_palace_cancun_25a27c04b9_c7376737f7.webp",
+      "referencedBy": "$.rooms[3].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/honeymoon_suite_render_moon_palace_cancun_34a61c904c_5bf1bf6e5b.webp",
+      "referencedBy": "$.rooms[3].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/premier_honeymoon_suite_moon_palace_cancun_f7fbf4bd3d_8563fc8227.webp",
+      "referencedBy": "$.rooms[3].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/service_concierge_moon_palace_cancun_926e212072_accafdeae9.webp",
+      "referencedBy": "$.rooms[3].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bath_superior_honeymoon_suite_moon_palace_cancun_f95897e4c9_b9d5490e4c.webp",
+      "referencedBy": "$.rooms[3].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bedroom_honeymoon_suite_moon_palace_cancun_90edde63ae.webp",
+      "referencedBy": "$.rooms[3].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/luxury_swim_up_suite_moon_palace_cancun_3b6e304124_b38b07ef45.webp",
+      "referencedBy": "$.rooms[4].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/swim_up_suite_render_moon_palace_cancun_877bb5a832_765a48fa06.webp",
+      "referencedBy": "$.rooms[4].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/swim_up_suite_deck_moon_palace_cancun_e787d396ee_845e718110.webp",
+      "referencedBy": "$.rooms[4].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/mobile_jacuzzi_room_swim_up_suite_moon_palace_cancun_08a1119cad.webp",
+      "referencedBy": "$.rooms[4].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/exclusive_governor_suite_oceanfront_moon_palace_cancun_e2b9dc5352_a6eb802876.webp",
+      "referencedBy": "$.rooms[5].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/governor_suite_render_moon_palace_cancun_25c481827d_0a5ccde586.webp",
+      "referencedBy": "$.rooms[5].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/exclusive_retreat_governor_oceanfront_suite_moon_palace_cancun_408b6a59d7_7e08501008.webp",
+      "referencedBy": "$.rooms[5].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/governor_oceanfront_suite_luxury_room_moon_palace_cancun_19cdeab4ea_e33a05f4e5.webp",
+      "referencedBy": "$.rooms[5].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/relaxing_governor_oceanfront_suite_moon_palace_cancun_81c8e6b067_9717fa63de.webp",
+      "referencedBy": "$.rooms[5].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/luxury_interior_governor_suite_oceanfront_moon_palace_cancun_07182e834a_0078028d09.webp",
+      "referencedBy": "$.rooms[5].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/deluxe_bathroom_governor_suite_oceanfront_moon_palace_cancun_5d6929e9c2_eee688643e.webp",
+      "referencedBy": "$.rooms[5].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/luxury_bathroom_governor_suite_oceanfront_moon_palace_cancun_9626e5e21b_8f182cbbc0.webp",
+      "referencedBy": "$.rooms[5].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/governor_suite_living_room_moon_palace_cancun_9ca9197caf.webp",
+      "referencedBy": "$.rooms[5].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/family_deluxe_room_bedroom_moon_palace_cancun_b4d544185a_3663144a5e.webp",
+      "referencedBy": "$.rooms[6].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/family_deluxe_room_render_moon_palace_cancun_57ffce3401_f325f6322a.webp",
+      "referencedBy": "$.rooms[6].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/mobile_double_beds_family_deluxe_room_moon_palace_cancun_170b11a588.webp",
+      "referencedBy": "$.rooms[6].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/living_room_view_presidential_suite_moon_palace_cancun_e1cb393cf0_c335b389a4.webp",
+      "referencedBy": "$.rooms[7].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/presidential_suite_render_moon_palace_cancun_efe46b1fba_cd435bb2e3.webp",
+      "referencedBy": "$.rooms[7].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bedroom_presidential_suite_moon_palace_cancun_353bba62d0_2ae0446de4.webp",
+      "referencedBy": "$.rooms[7].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bathroom_presidential_suite_moon_palace_cancun_0330e9592c_35dd704e83.webp",
+      "referencedBy": "$.rooms[7].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/mobile_dining_room_view_presidential_suite_moon_palace_cancun_998adc906e.webp",
+      "referencedBy": "$.rooms[7].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/luxury_junior_suite_golf_moon_palace_cancun_9c952fb3ba_99b69887d1.webp",
+      "referencedBy": "$.rooms[8].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/junior_suite_golf_course_moon_palace_cancun_6ea6522704_9f6ff19e81.webp",
+      "referencedBy": "$.rooms[8].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/family_deluxe_room_bathroom_moon_palace_cancun_bd645dc93a_9615280b1f.webp",
+      "referencedBy": "$.rooms[8].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/two_bedrooms_suite_golf_course_moon_palace_cancun_e73c220429_18b120a1a1_04ac47f98a.webp",
+      "referencedBy": "$.rooms[9].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/mpc_2_bedroom_suite_golf_room_list_7a266ebb82.webp",
+      "referencedBy": "$.rooms[9].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bed_two_bedrooms_suite_golf_course_moon_palace_nizuc_8fc67807ef_630046a591_d2ea5109ea.webp",
+      "referencedBy": "$.rooms[9].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/beds_two_bedrooms_suite_golf_course_moon_palace_nizuc_1f32a9f26a_6add2d634c_7b2458342c.webp",
+      "referencedBy": "$.rooms[9].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/terrace_two_bedrooms_suite_golf_course_moon_palace_nizuc_5f9a6c3d19_412d932ece_eb3f55ce9c.webp",
+      "referencedBy": "$.rooms[9].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bath_two_bedrooms_suite_golf_course_moon_palace_nizuc_98df612160_240b64b816_388e8c963e.webp",
+      "referencedBy": "$.rooms[9].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bathroom_two_bedrooms_suite_golf_course_moon_palace_nizuc_67044b9bce_0de0594a93_da51f1d017.webp",
+      "referencedBy": "$.rooms[9].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/superior_honeymoon_suite_moon_palace_nizuc_cancun_d8c3892f14_18a6f98d3e.webp",
+      "referencedBy": "$.rooms[10].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/couple_at_noir_night_club_moon_palace_cancun_4e6fb558b5_ca28166a2f.webp",
+      "referencedBy": "$.restaurants[6].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/luxury_wedding_bride_celebration_moon_palace_cancun_655ace78ff.webp",
+      "referencedBy": "$.weddingVenues[3].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/bride_and_groom_moon_palace_cancun_505f5b909c.webp",
+      "referencedBy": "$.weddingVenues[3].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/wedding_party_luxury_vibes_moon_palace_cancun_13a05602d5.webp",
+      "referencedBy": "$.weddingVenues[3].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/luxury_family_vacations_palace_meetings_8ebc95d2b3.webp",
+      "referencedBy": "$.meetingVenues[0].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/wifi_work_resort_all_inclusive_palace_meetings_cc0bebcda3_315621bc42.webp",
+      "referencedBy": "$.meetingVenues[0].images"
+    },
+    {
+      "url": "https://media.moonpalacecancun.com/content_align_1728x1296_2b6ba25c53_cdfafcef8a.webp",
+      "referencedBy": "$.meetingVenues[3].images"
     }
   ],
   "reviews": [
@@ -202,7 +683,129 @@
       "observedAt": "2026-07-14T13:47:20.506Z"
     }
   ],
-  "weddingInformation": [],
+  "weddingInformation": [
+    {
+      "name": "Special Offers to Celebrate Your Love",
+      "description": "Special Offers to Celebrate Your Love Group Discounts, Free Rooms, Upgrades & More Earn a free room, a complimentary room upgrade, an exclusive group wedding rate, and even spa discounts when you turn your big day into an unforgettable celebration. Free Cakes, Flowers & More for Your Wedding The longer your guests stay, the more Wedding Credit you earn to personalize every detail—photography, lighting, entertainment, cakes, flowers, and more. Free Pre-Wedding Cocktail, Rehearsal Dinner & More Events Make your wedding a full experience for your guests with extra hours of private events, completely free. The more nights your group stays, the more events you earn.",
+      "images": [
+        "https://media.moonpalacecancun.com/luxury_wedding_bride_celebration_moon_palace_cancun_655ace78ff.webp",
+        "https://media.moonpalacecancun.com/bride_and_groom_moon_palace_cancun_505f5b909c.webp",
+        "https://media.moonpalacecancun.com/wedding_party_luxury_vibes_moon_palace_cancun_13a05602d5.webp"
+      ],
+      "slug": "special-offers-to-celebrate-your-love",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Group Discounts, Free Rooms, Upgrades & More",
+      "description": "Group Discounts, Free Rooms, Upgrades & More Earn a free room, a complimentary room upgrade, an exclusive group wedding rate, and even spa discounts when you turn your big day into an unforgettable celebration.",
+      "images": [],
+      "slug": "group-discounts-free-rooms-upgrades-and-more",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Free Cakes, Flowers & More for Your Wedding",
+      "description": "Free Cakes, Flowers & More for Your Wedding The longer your guests stay, the more Wedding Credit you earn to personalize every detail—photography, lighting, entertainment, cakes, flowers, and more.",
+      "images": [],
+      "slug": "free-cakes-flowers-and-more-for-your-wedding",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Free Pre-Wedding Cocktail, Rehearsal Dinner & More Events",
+      "description": "Free Pre-Wedding Cocktail, Rehearsal Dinner & More Events Make your wedding a full experience for your guests with extra hours of private events, completely free. The more nights your group stays, the more events you earn.",
+      "images": [],
+      "slug": "free-pre-wedding-cocktail-rehearsal-dinner-and-more-events",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Luxe Package",
+      "description": "Luxe Package Ceremony with a canopy and elegant golden contemporary structure. Reception with a 3-hour photography and video package, master of ceremonies, grand dance floor, professional show, and more. From 15,000 USD (up to 75 guests)",
+      "images": [],
+      "slug": "luxe-package",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Complimentary Package",
+      "description": "Complimentary Package Choose a breathtaking outdoor venue, and we’ll take care of the rest—avant-garde chairs, a pergola and wooden table, basic audio, sparkling wine for your ceremony, a semi-private dinner reservation, and more. $0 – No Cost",
+      "images": [],
+      "slug": "complimentary-package",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Petite Package",
+      "description": "Petite Package Fresh floral bouquet and boutonniere, live musician for the ceremony (violin, guitar, or saxophone), a wedding cake, one hour of professional photography, and more. From 2,150 USD (up to 10 guests)",
+      "images": [],
+      "slug": "petite-package",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Classic Package",
+      "description": "Classic Package Ceremony setup with chairs and sweetheart table, open bar, round tables with linens, lantern décor, plug & play audio, basic lighting, and more. From 3,650 USD (up to 30 guests)",
+      "images": [],
+      "slug": "classic-package",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Prestige Package",
+      "description": "Prestige Package Cocktail-style reception with open bar and hors d'oeuvres. Ceremony with contemporary décor, two lanterns, professional lighting and audio, DJ, master of ceremonies, dance floor, wedding cake, and more. From 12,000 USD (up to 50 guests)",
+      "images": [],
+      "slug": "prestige-package",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Delight: Wedding Cakes & Sweets",
+      "description": "Delight: Wedding Cakes & Sweets Our pastry chefs and dessert artisans craft stunning, delectable confections that are as beautiful as they are delicious.",
+      "images": [],
+      "slug": "delight-wedding-cakes-and-sweets",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Evoke: Event Design & Décor",
+      "description": "Evoke: Event Design & Décor From chairs to napkins, every detail is infused with the magic your wedding deserves, making it truly unique.",
+      "images": [],
+      "slug": "evoke-event-design-and-decor",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Quantum: Audio, Visuals & Lighting",
+      "description": "Quantum: Audio, Visuals & Lighting Transform your wedding into a fully immersive experience with the perfect sound and lighting, custom-designed for you.",
+      "images": [],
+      "slug": "quantum-audio-visuals-and-lighting",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    },
+    {
+      "name": "Memories: Photography & Videography",
+      "description": "Memories: Photography & Videography Capture every moment of your wedding with expert photography and videography that will make your love story look straight out of a movie.",
+      "images": [],
+      "slug": "memories-photography-and-videography",
+      "sourceUrl": "https://www.moonpalacecancun.com/weddings",
+      "capacity": null,
+      "setting": null
+    }
+  ],
   "sources": [
     {
       "type": "expedia",
@@ -212,12 +815,12 @@
     {
       "type": "official",
       "url": "https://www.moonpalacecancun.com/",
-      "retrievedAt": "2026-07-14T13:47:25.702Z"
+      "retrievedAt": "2026-07-14T13:57:13.356Z"
     }
   ],
   "validation": {
     "valid": true,
-    "validatedAt": "2026-07-14T13:47:25.749Z",
+    "validatedAt": "2026-07-14T13:58:18.888Z",
     "warnings": [
       "No Hotel/Resort JSON-LD entity found; metadata fallback used.",
       "Address was not found.",
@@ -233,7 +836,63 @@
       "No rooms were discovered.",
       "No restaurants were discovered.",
       "No weddingVenues were discovered.",
-      "No meetingVenues were discovered."
+      "No meetingVenues were discovered.",
+      "No Hotel/Resort JSON-LD entity found; metadata fallback used.",
+      "Address was not found.",
+      "Hotel field brand was not found.",
+      "Hotel field address was not found.",
+      "Hotel field phone was not found.",
+      "Hotel field email was not found.",
+      "Hotel field checkIn was not found.",
+      "Hotel field checkOut was not found.",
+      "Hotel coordinates were not found."
     ]
-  }
+  },
+  "events": [
+    {
+      "name": "Discover Our Palace Meetings Offers",
+      "description": "Discover Our Palace Meetings Offers Unlock exclusive offers & benefits to dive into the most incredible event destinations. Palace Rewards: the Ultimate Incentive Recognize your top performers with unforgettable escapes. Buy our exclusive Palace Rewards vouchers with a 10% discount—simple to share and easy to redeem. Ready. Sell. Stay. Book Events, Earn Nights. Plan your next meeting or event at our renowned resort properties and earn stays for yourself by converting group nights into personal rewards.",
+      "images": [
+        "https://media.moonpalacecancun.com/luxury_family_vacations_palace_meetings_8ebc95d2b3.webp",
+        "https://media.moonpalacecancun.com/wifi_work_resort_all_inclusive_palace_meetings_cc0bebcda3_315621bc42.webp"
+      ],
+      "slug": "discover-our-palace-meetings-offers",
+      "sourceUrl": "https://www.moonpalacecancun.com/meetings",
+      "capacity": null,
+      "setting": null,
+      "layout": null
+    },
+    {
+      "name": "Ready. Sell. Stay. Book Events, Earn Nights.",
+      "description": "Ready. Sell. Stay. Book Events, Earn Nights. Plan your next meeting or event at our renowned resort properties and earn stays for yourself by converting group nights into personal rewards.",
+      "images": [],
+      "slug": "ready-sell-stay-book-events-earn-nights",
+      "sourceUrl": "https://www.moonpalacecancun.com/meetings",
+      "capacity": null,
+      "setting": null,
+      "layout": null
+    },
+    {
+      "name": "Experience Luke Bryan's Crash My Playa 2027",
+      "description": "Experience Luke Bryan's Crash My Playa 2027 The countdown begins. Luke Bryan's iconic all-inclusive country music vacation returns January 13–16, 2027, bringing Thomas Rhett, HARDY, Dustin Lynch's Pool Party, Luke Bryan & Friends, and more to the beaches of Moon Palace Cancun. Be among the first to secure your spot for one of country music's most anticipated destination events. SECURE YOUR SPOT",
+      "images": [],
+      "slug": "experience-luke-bryan-s-crash-my-playa-2027",
+      "sourceUrl": "https://www.moonpalacecancun.com/entertainment-events",
+      "capacity": null,
+      "setting": null,
+      "layout": null
+    },
+    {
+      "name": "Two Experts. One Extraordinary Experience.",
+      "description": "Two Experts. One Extraordinary Experience. We’re proud to partner with 100x Hospitality, combining our strengths to create unforgettable destination entertainment: Expertise in live performances: 100x Hospitality designs and curates artist-driven experiences. All-Inclusive mastery: We integrate these experiences with luxury accommodations, dining, and our signature all-inclusive resort amenities. The result: A seamless, immersive entertainment experience that redefines destination events.",
+      "images": [
+        "https://media.moonpalacecancun.com/content_align_1728x1296_2b6ba25c53_cdfafcef8a.webp"
+      ],
+      "slug": "two-experts-one-extraordinary-experience",
+      "sourceUrl": "https://www.moonpalacecancun.com/entertainment-events",
+      "capacity": null,
+      "setting": null,
+      "layout": null
+    }
+  ]
 }

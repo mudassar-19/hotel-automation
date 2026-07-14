@@ -4,7 +4,7 @@ class BaseScraper {
     return {
       schemaVersion: '2.0.0', generatedAt: new Date().toISOString(), sourceUrl, hotel,
       rooms: [], restaurants: [], weddingVenues: [], meetingVenues: [], imageAssets: [],
-      reviews: [], pricing: [], weddingInformation: [],
+      reviews: [], pricing: [], weddingInformation: [], events: [],
       sources: [{ type: this.source, url: sourceUrl, retrievedAt: new Date().toISOString() }],
       validation: { valid: true, validatedAt: new Date().toISOString(), warnings: [] },
     };
