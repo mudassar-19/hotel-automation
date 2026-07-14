@@ -13,6 +13,10 @@
     "weddingVenues": { "type": "array", "items": { "$ref": "#/$defs/venue" } },
     "meetingVenues": { "type": "array", "items": { "$ref": "#/$defs/meetingVenue" } },
     "imageAssets": { "type": "array", "items": { "type": "object", "required": ["url", "referencedBy"] } },
+    "reviews": { "type": "array", "items": { "type": "object" } },
+    "pricing": { "type": "array", "items": { "type": "object" } },
+    "weddingInformation": { "type": "array", "items": { "type": "object" } },
+    "sources": { "type": "array", "items": { "type": "object", "required": ["type", "url", "retrievedAt"], "properties": { "type": { "enum": ["official", "expedia", "destify"] }, "url": { "type": "string", "pattern": "^https?://" }, "retrievedAt": { "type": "string" } } } },
     "validation": { "type": "object", "additionalProperties": false, "required": ["valid", "validatedAt", "warnings"], "properties": { "valid": { "const": true }, "validatedAt": { "type": "string" }, "warnings": { "type": "array", "items": { "type": "string" } } } }
   },
   "$defs": {

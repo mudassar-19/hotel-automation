@@ -8,6 +8,7 @@
     "start": "node backend/server.js",
     "audit:sandbox": "node scripts/wp-sandbox-roundtrip.js",
     "scrape:hotel": "node backend/pipeline/scrape-hotel.js",
+    "scrape:multi": "node backend/pipeline/scrape-multi-source.js",
     "test": "node --test"
   },
   "keywords": [],

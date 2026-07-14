@@ -43,6 +43,14 @@ The command writes `output/hotel.json`. See `docs/week-2-extraction-review.md` f
 
 The CLI also writes the standalone Day 1 deliverable to `output/hotel-context.json`. Use `--output` and `--context-output` to retain named records from multi-hotel test runs.
 
+Multi-source mode accepts official, Expedia, and Destify URLs for the same hotel:
+
+```bash
+npm run scrape:multi -- https://official.example/hotel https://www.expedia.com/example https://destify.com/example --skip-images
+```
+
+The source detector selects an adapter, every adapter returns the common contract, and the merger applies the priority `official > Expedia > Destify` while retaining Expedia reviews/pricing and Destify wedding information. Provider adapters do not bypass authentication, anti-bot controls, or provider terms; authorized API/page access is still required for provider-specific collections.
+
 ## Project layout
 
 - `backend/scraper/` - source-data extraction modules
