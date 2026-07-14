@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hotel-automation.local/schemas/hotel-context.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "source", "lifecycle", "hotel", "images", "amenities"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "source": {
+      "type": "object", "additionalProperties": false, "required": ["url", "retrievedAt"],
+      "properties": { "url": { "type": "string", "pattern": "^https?://" }, "retrievedAt": { "type": "string" } }
+    },
+    "lifecycle": { "$ref": "#/$defs/lifecycle" },
+    "hotel": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "brand", "description", "address", "destination", "latitude", "longitude"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "brand": { "type": ["string", "null"] },
+        "description": { "type": ["string", "null"] },
+        "address": { "type": ["string", "null"] },
+        "destination": { "type": ["string", "null"] },
+        "latitude": { "type": ["number", "null"], "minimum": -90, "maximum": 90 },
+        "longitude": { "type": ["number", "null"], "minimum": -180, "maximum": 180 }
+      }
+    },
+    "images": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^https?://" } },
+    "amenities": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
+  },
+  "$defs": {
+    "lifecycle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "createdAt", "updatedAt", "completedAt"],
+      "properties": {
+        "status": { "enum": ["pending", "scraped", "generated", "uploaded", "published", "verified", "failed"] },
+        "createdAt": { "type": "string" }, "updatedAt": { "type": "string" }, "completedAt": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

@@ -1,18 +1,17 @@
 require('dotenv').config();
 const app = require('./app');
+const { readConfig } = require('./config/env');
+const { logger } = require('./utils/logger');
 
-const port = Number.parseInt(process.env.PORT || '3000', 10);
-if (!Number.isInteger(port) || port < 1 || port > 65535) {
-  throw new Error('PORT must be an integer between 1 and 65535.');
-}
+const { port } = readConfig();
 
-const server = app.listen(port, () => console.log(`Hotel automation API listening on http://localhost:${port}`));
+const server = app.listen(port, () => logger.info('Hotel automation API listening', { port }));
 
 function shutdown(signal) {
-  console.log(`${signal} received; shutting down.`);
+  logger.info('Shutdown signal received', { signal });
   server.close((error) => {
     if (error) {
-      console.error(error);
+      logger.error('Server shutdown failed', { error: error.message });
       process.exitCode = 1;
     }
   });

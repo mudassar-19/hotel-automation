@@ -7,10 +7,12 @@ Node.js foundation for a data-driven hotel website production pipeline using Wor
 - Express API scaffold with health and placeholder operation endpoints
 - Validated Secrets Akumal master record and JSON Schema
 - WordPress template and private field mapping
+- CMS-independent Hotel Context Builder
+- Pipeline orchestration, lifecycle manifests, validation, config, and structured logging
 - Example hotel record
 - Automated API tests
 
-The first Playwright module extracts a hotel name. AI enrichment, production publishing, and n8n orchestration remain intentionally deferred until the modular services are ready.
+The Playwright context stage extracts core hotel facts into a validated CMS-independent contract. Entity scraping, AI enrichment, production publishing, and n8n orchestration remain intentionally deferred.
 
 ## Requirements
 
@@ -31,7 +33,10 @@ The API starts at `http://localhost:3000` by default. Check it with `GET /health
 ## Project layout
 
 - `backend/` — API and future business modules
+- `backend/pipeline/` — stage orchestration and validation boundaries
+- `backend/config/` — environment-derived configuration
 - `backend/data/hotel.schema.json` — central data contract
+- `assets/` — original, optimized, WordPress, and temporary asset stages
 - `docs/` — WordPress/template analysis
 - `output/` — local hotel records (ignored except examples)
 - `images/` and `temp/` — ignored runtime data

@@ -2,9 +2,17 @@ node_modules/
 .env
 temp/*
 images/*
+assets/originals/*
+assets/optimized/*
+assets/wordpress/*
+assets/temp/*
 output/*
 !temp/.gitkeep
 !images/.gitkeep
+!assets/originals/.gitkeep
+!assets/optimized/.gitkeep
+!assets/wordpress/.gitkeep
+!assets/temp/.gitkeep
 !output/.gitkeep
 !output/example-hotel.json
 !output/secrets-akumal.json
