@@ -3,7 +3,7 @@ const { scrapeSource } = require('../scraper');
 const { discoverSources } = require('../scraper/source-discovery');
 const { mergeSources } = require('./merge-sources');
 const { validateHotel } = require('../validator/hotel-validator');
-const { writeHotel } = require('./scrape-hotel');
+const { writeHotel, logCompleteness } = require('./scrape-hotel');
 const { logger } = require('../utils/logger');
 const { nameScore } = require('../scraper/source-discovery');
 
@@ -26,6 +26,7 @@ async function main() {
   const index = process.argv.indexOf('--output'); const output = index >= 0 ? process.argv[index + 1] : path.resolve('output/hotel.json');
   const { record, discovered } = await scrapeAutoSource(inputUrl, { downloadImages: !process.argv.includes('--skip-images') });
   const target = await writeHotel(record, output); logger.info('Automatic multi-source extraction completed', { target, discovered });
+  logCompleteness(record.completeness);
 }
 if (require.main === module) main().catch((error) => { logger.error('Automatic source extraction failed', { error: error.message }); process.exitCode = 1; });
 module.exports = { scrapeAutoSource };

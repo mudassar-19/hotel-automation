@@ -9,10 +9,38 @@ const { discoverImages } = require('../media/discover');
 const { downloadImages } = require('../media/download');
 const { optimizeImages } = require('../media/optimize');
 const { validateHotel } = require('../validator/hotel-validator');
+const { annotateCompleteness } = require('../validator/completeness');
 const { logger } = require('../utils/logger');
 
+function blockedRecord(sourceUrl, error) {
+  const generatedAt = new Date().toISOString();
+  let name;
+  try { name = new URL(sourceUrl).hostname.replace(/^www\./, ''); } catch { name = sourceUrl; }
+  const reason = error.blockReason || error.message;
+  const record = {
+    schemaVersion: '2.0.0', generatedAt, sourceUrl,
+    hotel: { name, brand: '', destination: '', city: '', country: '', address: '', phone: '', email: '', checkIn: '', checkOut: '', coordinates: { latitude: null, longitude: null }, description: '', amenities: [], heroImages: [] },
+    rooms: [], restaurants: [], weddingVenues: [], meetingVenues: [], imageAssets: [],
+    blocked: true, blockReasons: [reason],
+    validation: { valid: true, validatedAt: generatedAt, warnings: [
+      `Official site appears to be blocking automated access: ${reason}`,
+      `Blocked source HTTP status: ${error.httpStatus || 'unknown'}. Retries via ScrapingBee did not recover a usable page.`,
+    ] },
+  };
+  annotateCompleteness(record);
+  validateHotel(record);
+  return record;
+}
+
 async function scrapeHotel(sourceUrl, options = {}) {
-  const context = await scrape(sourceUrl, options.scraper);
+  let context;
+  try {
+    context = await scrape(sourceUrl, options.scraper);
+  } catch (error) {
+    if (error.code !== 'SCRAPER_BLOCKED') throw error;
+    logger.warn('Official site blocked after retries; recording a diagnostic blocked result', { sourceUrl, httpStatus: error.httpStatus || null, reason: error.blockReason || error.message });
+    return blockedRecord(sourceUrl, error);
+  }
   let rooms; let restaurants; let weddingVenues; let meetingVenues;
   rooms = await scrapeRooms(context, options.scraper);
   restaurants = await scrapeRestaurants(context, options.scraper);
@@ -41,6 +69,7 @@ async function scrapeHotel(sourceUrl, options = {}) {
     if (!values.length) warnings.push(`No ${name} were discovered.`);
   }
   const record = { ...draft, imageAssets, validation: { valid: true, validatedAt: new Date().toISOString(), warnings } };
+  annotateCompleteness(record);
   validateHotel(record);
   return record;
 }
@@ -84,8 +113,17 @@ async function main() {
   const target = await writeHotel(record, argumentValue('--output') || undefined);
   const contextTarget = await writeHotelContext(record, argumentValue('--context-output') || undefined);
   logger.info('Hotel extraction completed', { target, contextTarget, rooms: record.rooms.length, restaurants: record.restaurants.length, weddingVenues: record.weddingVenues.length, meetingVenues: record.meetingVenues.length, images: record.imageAssets.length });
+  logCompleteness(record.completeness);
+}
+
+function logCompleteness(completeness) {
+  if (!completeness) return;
+  const summary = { status: completeness.status, score: completeness.score, counts: completeness.counts };
+  if (completeness.status === 'complete') logger.info('Scrape completeness: complete', summary);
+  else if (completeness.status === 'partial') logger.warn('Scrape completeness: PARTIAL — review before publishing', { ...summary, reasons: completeness.reasons });
+  else logger.error('Scrape completeness: EMPTY — do not publish, re-scrape with different sources', { ...summary, reasons: completeness.reasons });
 }
 
 if (require.main === module) main().catch((error) => { logger.error('Hotel extraction failed', { error: error.message, code: error.code }); process.exitCode = 1; });
 
-module.exports = { scrapeHotel, writeHotel, writeHotelContext };
+module.exports = { scrapeHotel, writeHotel, writeHotelContext, logCompleteness };

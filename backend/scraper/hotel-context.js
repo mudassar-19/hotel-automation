@@ -1,4 +1,5 @@
 const { chromium } = require('playwright');
+const { detectBlock } = require('./block-detection');
 
 const HOTEL_TYPES = new Set(['hotel', 'resort', 'lodgingbusiness']);
 
@@ -58,14 +59,17 @@ function inferKnownBrand(name) {
   return null;
 }
 
-function assertNotBlocked(raw, response) {
-  const visibleIdentity = clean(`${raw.h1 || ''} ${raw.title || ''}`)?.toLowerCase() || '';
-  const normalized = visibleIdentity.normalize('NFKD').replace(/[^a-z0-9]+/g, ' ').trim();
-  const patterns = ['sorry', 'access denied', 'verify you are human', 'captcha', 'request blocked'];
-  if (patterns.some((pattern) => normalized.includes(pattern))) {
-    const error = new Error(`Hotel page was blocked or replaced by an error page (HTTP ${response?.status() || 'unknown'}).`);
+function assertNotBlocked(raw, httpStatus) {
+  const result = detectBlock({
+    httpStatus,
+    identity: `${raw.h1 || ''} ${raw.title || ''} ${raw.siteName || ''}`,
+    bodyText: raw.bodyText,
+  });
+  if (result.blocked) {
+    const error = new Error(`Hotel page was blocked or replaced by an error page (HTTP ${httpStatus || 'unknown'}): ${result.reason}`);
     error.code = 'SCRAPER_BLOCKED';
-    error.httpStatus = response?.status() || null;
+    error.httpStatus = httpStatus || null;
+    error.blockReason = result.reason;
     throw error;
   }
 }
@@ -79,6 +83,44 @@ async function navigateWithRetry(page, url, options) {
     } catch (error) {
       lastError = error;
       if (attempt < attempts) await page.waitForTimeout(options.retryDelayMs || 500);
+    }
+  }
+  throw lastError;
+}
+
+function isExecutionContextNavigationError(error) {
+  return /Execution context was destroyed|Cannot find context with specified id|Most likely because of a navigation/i.test(error?.message || '');
+}
+
+async function evaluateSnapshotWithRetry(page, options = {}) {
+  const attempts = options.evaluateAttempts || 3;
+  let lastError;
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    try {
+      return await page.evaluate(() => ({
+        h1: document.querySelector('h1')?.textContent || null,
+        title: document.title || null,
+        description: document.querySelector('meta[name="description"]')?.content || document.querySelector('meta[property="og:description"]')?.content || null,
+        siteName: document.querySelector('meta[property="og:site_name"]')?.content || null,
+        image: document.querySelector('meta[property="og:image"]')?.content || null,
+        canonical: document.querySelector('link[rel="canonical"]')?.href || null,
+        phone: document.querySelector('a[href^="tel:"]')?.getAttribute('href')?.replace(/^tel:/, '') || null,
+        email: document.querySelector('a[href^="mailto:"]')?.getAttribute('href')?.replace(/^mailto:/, '').split('?')[0] || null,
+        bodyText: document.body?.innerText || '',
+        pageAmenities: (() => {
+          const heading = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].find((node) => /what.?s included/i.test(node.innerText));
+          if (!heading) return [];
+          let root = heading.parentElement;
+          while (root && root !== document.body && root.querySelectorAll('h3').length < 2) root = root.parentElement;
+          return root ? [...root.querySelectorAll('h3')].map((node) => node.innerText) : [];
+        })(),
+        jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map((node) => node.textContent),
+      }));
+    } catch (error) {
+      lastError = error;
+      if (!isExecutionContextNavigationError(error) || attempt === attempts) throw error;
+      await page.waitForLoadState('domcontentloaded', { timeout: options.retryLoadTimeout || 10_000 }).catch(() => {});
+      await page.waitForTimeout(options.retryDelayMs || 750);
     }
   }
   throw lastError;
@@ -99,26 +141,17 @@ async function buildHotelContext(url, options = {}) {
     let response = null;
     if (options.html) await page.setContent(options.html, { waitUntil: 'domcontentloaded', timeout: options.timeout || 30_000 });
     else response = await navigateWithRetry(page, requested.href, options);
-    const raw = await page.evaluate(() => ({
-      h1: document.querySelector('h1')?.textContent || null,
-      title: document.title || null,
-      description: document.querySelector('meta[name="description"]')?.content || document.querySelector('meta[property="og:description"]')?.content || null,
-      siteName: document.querySelector('meta[property="og:site_name"]')?.content || null,
-      image: document.querySelector('meta[property="og:image"]')?.content || null,
-      canonical: document.querySelector('link[rel="canonical"]')?.href || null,
-      phone: document.querySelector('a[href^="tel:"]')?.getAttribute('href')?.replace(/^tel:/, '') || null,
-      email: document.querySelector('a[href^="mailto:"]')?.getAttribute('href')?.replace(/^mailto:/, '').split('?')[0] || null,
-      bodyText: document.body?.innerText || '',
-      pageAmenities: (() => {
-        const heading = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].find((node) => /what.?s included/i.test(node.innerText));
-        if (!heading) return [];
-        let root = heading.parentElement;
-        while (root && root !== document.body && root.querySelectorAll('h3').length < 2) root = root.parentElement;
-        return root ? [...root.querySelectorAll('h3')].map((node) => node.innerText) : [];
-      })(),
-      jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map((node) => node.textContent),
-    }));
-    assertNotBlocked(raw, response);
+    let raw = await evaluateSnapshotWithRetry(page, options);
+    if (!options.html && !clean(`${raw.h1 || ''} ${raw.title || ''} ${raw.siteName || ''}`)) {
+      for (let attempt = 1; attempt <= (options.emptyPageAttempts || 2); attempt += 1) {
+        await page.waitForTimeout(options.retryDelayMs || 750);
+        response = await navigateWithRetry(page, page.url() || requested.href, { ...options, attempts: 1 });
+        raw = await evaluateSnapshotWithRetry(page, options);
+        if (clean(`${raw.h1 || ''} ${raw.title || ''} ${raw.siteName || ''}`)) break;
+      }
+    }
+    const resolvedStatus = options.httpStatus || response?.status() || null;
+    assertNotBlocked(raw, resolvedStatus);
     let invalidJsonLdBlocks = 0;
     const nodes = raw.jsonLd.flatMap((text) => {
       try { return flattenJsonLd(JSON.parse(text)); } catch { invalidJsonLdBlocks += 1; return []; }
@@ -177,4 +210,4 @@ async function buildHotelContext(url, options = {}) {
   }
 }
 
-module.exports = { buildHotelContext };
+module.exports = { buildHotelContext, evaluateSnapshotWithRetry, isExecutionContextNavigationError };
