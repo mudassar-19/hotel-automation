@@ -3,6 +3,7 @@ const { generateWeddings } = require('./generators/weddings'); const { generateM
 const { generateHotel } = require('./generators/hotel'); const { generateFaq } = require('./generators/faq');
 const { generateBlogs } = require('./generators/blogs'); const { generateComparisons } = require('./generators/comparison'); const { generateSeo } = require('./generators/seo');
 const { validateEnrichedHotel } = require('./validator');
+const { resolveModel } = require('./openai');
 const { slugify } = require('../utils/extractor');
 
 function normalizeInput(input) {
@@ -18,9 +19,11 @@ function normalizeInput(input) {
 }
 
 async function enrichHotel(input, options = {}) {
-  const record = normalizeInput(input); const shared = { client: options.client, model: options.model };
+  // Fail fast before running any of the 13+ AI calls if the model is not configured.
+  const model = resolveModel(options.model);
+  const record = normalizeInput(input); const shared = { client: options.client, model };
   for (const generate of [generateRooms, generateRestaurants, generateWeddings, generateMeetings, generateHotel, generateBlogs, generateComparisons, generateFaq, generateSeo]) await generate(record, shared);
-  record.ai = { model: options.model || process.env.OPENAI_MODEL || 'gpt-5.5', enrichedAt: new Date().toISOString(), generatedContentOnly: true };
+  record.ai = { model, enrichedAt: new Date().toISOString(), generatedContentOnly: true };
   validateEnrichedHotel(record); return record;
 }
 module.exports = { enrichHotel, normalizeInput };
