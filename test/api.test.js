@@ -18,14 +18,20 @@ test('GET /health reports an operational service', async () => withServer(async 
   assert.deepEqual(await response.json(), { status: 'ok' });
 }));
 
-test('placeholder operations are explicit and preserve input', async () => withServer(async (baseUrl) => {
-  const response = await fetch(`${baseUrl}/scrape`, {
+test('GET / serves the local review application', async () => withServer(async (baseUrl) => {
+  const response = await fetch(`${baseUrl}/`);
+  const body = await response.text();
+  assert.equal(response.status, 200);
+  assert.match(body, /From hotel link/);
+}));
+
+test('job creation validates hotel URLs before scraping', async () => withServer(async (baseUrl) => {
+  const response = await fetch(`${baseUrl}/api/jobs`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ url: 'https://example.com/hotel' }),
+    body: JSON.stringify({ url: 'not-a-url' }),
   });
   const body = await response.json();
-  assert.equal(response.status, 501);
-  assert.equal(body.operation, 'scrape');
-  assert.equal(body.received.url, 'https://example.com/hotel');
+  assert.equal(response.status, 400);
+  assert.equal(body.status, 'error');
 }));
