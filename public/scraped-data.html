@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AVA Scraped Data Preview</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    main{max-width:1180px;padding:40px 28px}.hero{text-align:left;padding:30px 0}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.preview-card{background:rgba(255,255,255,.78);border:1px solid rgba(28,31,24,.1);border-radius:18px;overflow:hidden}.preview-card img{width:100%;height:180px;object-fit:cover;background:#eee}.preview-card div{padding:16px}.preview-card h3{font:700 16px Manrope;margin:0 0 8px}.preview-card p{font-size:13px;color:#777970;line-height:1.55}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tabs button{border:1px solid rgba(28,31,24,.12);background:#fff;border-radius:999px;padding:9px 13px;cursor:pointer}.tabs button.active{background:#161713;color:#fff}.meta{color:#777970;font-size:13px}
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">LOCAL SCRAPE PREVIEW</div>
+      <h1 id="title">Loading scraped data…</h1>
+      <p id="summary"></p>
+      <p class="meta">This page uses the last successful AVA scrape cached locally, cleaned with the current filters.</p>
+      <div class="tabs" id="tabs"></div>
+    </section>
+    <section class="grid" id="grid"></section>
+  </main>
+  <script>
+    const tabs = [
+      ['rooms', 'Rooms'],
+      ['restaurants', 'Dining'],
+      ['weddingVenues', 'Weddings'],
+      ['meetingVenues', 'Meetings']
+    ];
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let record; let active = 'rooms';
+    function render(){
+      document.querySelector('#tabs').innerHTML = tabs.map(([key,label]) => `<button class="${key===active?'active':''}" data-key="${key}">${label} (${(record[key]||[]).length})</button>`).join('');
+      document.querySelector('#grid').innerHTML = (record[active] || []).map(item => {
+        const image = (item.images || [])[0] || '';
+        const facts = [item.sizeSqFt && `${item.sizeSqFt} sq ft`, item.guests && `${item.guests} guests`, item.capacity && `${item.capacity} capacity`, item.hours, item.serves].filter(Boolean).join(' · ');
+        return `<article class="preview-card">${image ? `<img src="${esc(image)}" alt="">` : ''}<div><h3>${esc(item.name)}</h3><p>${esc(facts)}</p><p>${esc(item.description || '')}</p></div></article>`;
+      }).join('');
+    }
+    fetch('/ava-hotel.cleaned.json', {cache:'no-store'}).then(r => r.json()).then(data => {
+      record = data;
+      document.querySelector('#title').textContent = data.hotel?.name || 'AVA scraped data';
+      document.querySelector('#summary').textContent = `${data.rooms?.length || 0} rooms · ${data.restaurants?.length || 0} dining cards · ${data.weddingVenues?.length || 0} weddings · ${data.meetingVenues?.length || 0} meetings`;
+      render();
+    });
+    document.addEventListener('click', e => { const btn = e.target.closest('[data-key]'); if(!btn) return; active = btn.dataset.key; render(); });
+  </script>
+</body>
+</html>

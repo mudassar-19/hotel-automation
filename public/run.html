@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review Hotel Run · Hotel Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css?v=hotel-studio-3">
+    <link rel="stylesheet" href="/run.css?v=source-tabs-3">
+  </head>
+  <body>
+    <div class="ambient ambient-a"></div>
+    <div class="ambient ambient-b"></div>
+    <header>
+      <a class="brand" href="/"><span class="mark">H</span><span>Hotel Studio</span></a>
+      <div class="status"><i></i> Review workspace</div>
+    </header>
+    <main class="run-shell">
+      <section class="review-hero">
+        <a class="back-link" href="/">← Back to runs</a>
+        <div class="review-hero-grid">
+          <div>
+            <p class="eyebrow">SCRAPING REVIEW</p>
+            <h1 id="job-title">Preparing run</h1>
+            <p id="stage-label" class="stage">Loading...</p>
+            <div id="completeness" class="completeness" hidden></div>
+          </div>
+          <div class="run-panel">
+            <div class="panel-top">
+              <span>Pipeline progress</span>
+              <strong id="progress-copy">0%</strong>
+            </div>
+            <div class="progress"><span id="progress-bar"></span></div>
+            <div class="side-actions">
+              <button id="approve" type="button" disabled>Approve and publish</button>
+              <button id="cancel" type="button" class="secondary">Cancel</button>
+            </div>
+            <a id="site-link" class="site-link" href="#" target="_blank" hidden>Open published site ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="review">
+        <div class="review-head">
+          <div>
+            <p class="eyebrow">IMAGE & CARD CATEGORIES</p>
+            <h2>Select scraped cards and template images</h2>
+          </div>
+          <p>Each tab represents one scraping category: hero, home, Expedia rooms, dining, activities, spa, weddings, meetings, and nearby places.</p>
+        </div>
+        <div class="tabs-wrap">
+          <div class="tabs" id="tabs"></div>
+        </div>
+        <div class="review-body">
+          <div id="empty" class="empty">Scraping is running. Cards will appear here for review.</div>
+          <div id="cards" class="cards"></div>
+          <aside class="log-panel">
+            <div class="log-title">Run log</div>
+            <div id="logs" class="logs"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer><span>Hotel Studio</span><span>Review before publishing</span></footer>
+    <script src="/run.js?v=source-tabs-3"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hotel Studio</title><meta name="description" content="Create production-ready hotel websites from one source URL.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header><a class="brand" href="/"><span class="mark">H</span><span>Hotel Studio</span></a><div class="status"><i></i> Pipeline online</div></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">AUTOMATED HOTEL PUBLISHING</div>
+      <h1>From hotel link to<br><em>review-ready cards.</em></h1>
+      <p>Enter one official, Expedia, or Destify URL. We will collect the hotel data, then pause so you can approve cards and images before publishing.</p>
+      <form id="create-form" class="composer">
+        <div class="input-wrap"><svg viewBox="0 0 24 24"><path d="M10.6 13.4a4 4 0 0 0 5.7 0l2.1-2.1a4 4 0 0 0-5.7-5.7l-1.2 1.2m1.9 3.8a4 4 0 0 0-5.7 0l-2.1 2.1a4 4 0 0 0 5.7 5.7l1.2-1.2"/></svg><input id="hotel-url" type="url" required placeholder="Paste a hotel URL" autocomplete="url"></div>
+        <button type="submit"><span>Start scraping</span><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      </form>
+      <div id="form-error" class="form-error" role="alert"></div>
+      <div class="trust"><span>Official sites</span><b>•</b><span>Expedia</span><b>•</b><span>Destify</span></div>
+    </section>
+
+    <section class="workspace">
+      <div class="section-head"><div><span class="eyebrow">WORKSPACE</span><h2>Recent runs</h2></div><button id="refresh" class="icon-btn" aria-label="Refresh">↻</button></div>
+      <div id="empty" class="empty"><div class="empty-icon">✦</div><h3>Your scraped hotels will appear here</h3><p>Start with a hotel link above.</p></div>
+      <div id="runs" class="runs"></div>
+    </section>
+  </main>
+  <footer><span>Hotel Studio</span><span>Private production console</span></footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>
